@@ -1,0 +1,41 @@
+# Secrets (keep .env.example committed)
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Packaging / build output
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Real chat exports: never commit customer data
+data_real/
+data/real/
+
+# Generated archives
+*.zip

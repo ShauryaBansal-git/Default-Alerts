@@ -1,10 +1,3 @@
-"""End-to-end orchestrator and CLI.
-
-Stage 1 preprocess -> Stage 2 filter/cluster/gate -> Stage 3 extract -> suppress ->
-Stage 4a selective LLM refine -> Stage 4b rank. Suggestions are proposals only; nothing is
-ever enabled automatically.
-"""
-
 from __future__ import annotations
 
 import argparse
