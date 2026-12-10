@@ -15,7 +15,7 @@ chat JSON ─▶ 1 preprocessing ─▶ 2 nlp_filter ─▶ 3 nlp_extract ─▶
 ## Setup
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv && .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 pytest -v
 default-alerts --all            # accuracy / noise / token summary over the 30 sample stores
