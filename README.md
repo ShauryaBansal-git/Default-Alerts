@@ -84,31 +84,6 @@ Python ≥ 3.11. Without `OPENAI_API_KEY` (or with `use_llm=False`) the pipeline
   "reason": "...", "evidence": ["Kapil steels ka 30 din se pending hai"], "distinctDays": 4 }
 ```
 
-## Backend hand-off (`backend.py`, assumed contract)
-
-The alert-creation API is still being built, so `backend.py` assumes a contract
-(`POST {ALERTS_API_URL}/stores/{storeId}/alerts` with `storeId, kind, settings, channel, enabled,
-status, metadata`) and keeps **all** of it in that one file; change it there when the real API
-lands. Requests are always `enabled=false, status=SUGGESTED`, settings are re-validated against
-the catalog, and `needsPick` suggestions are skipped until the seller's pick is supplied
-(`submit_suggestions(..., picks={index: {"customerId": "..."}})`). `--submit` is a dry run;
-`--send` really posts and needs `ALERTS_API_URL` (and optionally `ALERTS_API_TOKEN`).
-
-## Alert discovery (`--discover`)
-
-Answers "what else could we alert on, based on what sellers actually say?". It skips clauses already
-covered by the six kinds, drops greetings/acks, clusters the rest per store, keeps clusters that
-recur on >= `minDistinctDays` days and merges them across stores into ranked themes
-(`discovery.py`). Each theme shows stores, distinct days, messages, rule-based sentiment/urgency,
-verbatim quotes, a keyword-lexicon label, an alert idea and a feasibility note. Use `--json` for
-machine-readable output, `--min-days N` to change the gate and `--data-dir` for real chats.
-**Final stage (LLM).** The top ranked themes (stats plus at most 3 quotes each) and the catalog
-schema go to `ChatOpenAI` once; it decides per theme whether it can be an alert and returns a name,
-trigger, data needed, whether it maps to an existing kind, a priority and a reason. Output is
-validated (known kinds only, bounded text, one verdict per id; unanswered themes and failures fall
-back to an offline heuristic) and token usage is tracked like in the main pipeline.
-Labels, ideas and sentiment are heuristics for human review; on the synthetic data most themes
-are random filler chatter, so only real chats give meaningful findings.
 
 ## Limitations
 
