@@ -1,17 +1,3 @@
-"""Stage 4a — selective LLM refinement with token accounting and an offline fallback.
-
-Only compact, pre-filtered (>= minDistinctDays) candidates plus the catalog schema are sent to
-``ChatOpenAI`` (LangChain, structured Pydantic output). The model confirms or splits intents,
-selects verbatim evidence and writes the reason. Everything it returns is re-validated
-deterministically (catalog kinds/settings, store ids, verbatim quotes), so a bad answer can
-never leak an unsupported alert.
-
-With ``use_llm=False`` or no ``OPENAI_API_KEY`` the same schema is produced by a deterministic
-heuristic, so tests run fully offline. The tracker then records *estimated* tokens for what
-would have been sent. Token counts are approximated as characters / 4 when not provided by the
-API.
-"""
-
 from __future__ import annotations
 
 import json
@@ -287,3 +273,21 @@ def refine(
         "completion_tokens": comp_toks, "sent_tokens": prompt_toks + comp_toks,
     })
     return refined, usage
+
+
+def invoke_structured(llm: Any, schema: type[BaseModel], system: str, user: str) -> tuple[Any, int, int]:
+    """Call a LangChain chat model with structured output.
+
+    Returns ``(parsed, prompt_tokens, completion_tokens)``; token counts come from the API's
+    usage metadata when present, otherwise they are estimated.
+    """
+    structured = llm.with_structured_output(schema, include_raw=True)
+    result = structured.invoke([("system", system), ("human", user)])
+    parsed = result.get("parsed") if isinstance(result, dict) else result
+    raw = result.get("raw") if isinstance(result, dict) else None
+    if parsed is None:
+        raise ValueError("LLM returned no parsable output")
+    meta = getattr(raw, "usage_metadata", None) or {}
+    prompt_toks = int(meta.get("input_tokens", estimate_tokens(system + user)))
+    comp_toks = int(meta.get("output_tokens", estimate_tokens(parsed.model_dump_json())))
+    return parsed, prompt_toks, comp_toks

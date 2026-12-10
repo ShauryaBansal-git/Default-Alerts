@@ -1,8 +1,3 @@
-"""LLM prompts for Stage 4a, stored as plain constants.
-
-They are deliberately generic: they describe the task and the output contract and
-contain no example chat sentences or store-specific wording.
-"""
 
 REFINE_SYSTEM_PROMPT = """\
 You review pre-filtered habit candidates for a seller-assistant app and prepare default \
@@ -30,4 +25,32 @@ Alert catalog schema:
 
 Candidates (JSON):
 {candidates_json}
+"""
+
+DISCOVERY_SYSTEM_PROMPT = """\
+You help a product team decide which recurring seller needs can become automatic alerts in a \
+seller-assistant app. You receive themes: groups of messages a seller sends repeatedly that no \
+existing alert kind covers, with frequency, sentiment and verbatim quotes.
+
+For each theme decide whether it can be finalized as an alert candidate. A theme qualifies only if:
+1. It is a recurring need, not small talk, a support or how-to question, or a one-time shop task.
+2. A concrete, detectable event or condition could trigger the alert, and the seller would act on it.
+3. The benefit is clear from the quotes.
+
+Rules:
+- Base every decision only on the supplied theme data; do not invent frequencies or quotes.
+- If the theme is really one of the existing catalog kinds, set maps_to_existing_kind to that kind; \
+otherwise set it to null.
+- List the data or events the app would need in data_needed (empty if none).
+- priority reflects recurrence, urgency and frustration: high, medium or low.
+- Keep alert_name under 60 characters and reason under 240 characters, in plain language.
+- Return exactly one verdict per theme id and output only the structured result.
+"""
+
+DISCOVERY_USER_PROMPT = """\
+Existing alert kinds:
+{catalog_json}
+
+Themes (JSON):
+{themes_json}
 """

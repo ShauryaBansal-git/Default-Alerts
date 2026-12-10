@@ -1,14 +1,3 @@
-"""Stage 1 — preprocessing, normalization & day indexing (zero LLM cost).
-
-* Splits seller messages from MEA messages; MEA replies go into a separate
-  index so they can give context without polluting seller-habit evidence.
-* ``raw_text`` is never modified.
-* ``clean_text`` is lowercased, de-noised and normalized across Hindi
-  (Devanagari) and Roman Hinglish spellings.
-* Timestamps become ``YYYY-MM-DD`` days (the day as written in the timestamp's
-  own offset, i.e. the seller's local day) so several same-day messages
-  count as one distinct day.
-"""
 
 from __future__ import annotations
 

@@ -1,9 +1,3 @@
-"""Swappable I/O layer.
-
-Everything that reads catalog / store / chat data lives here. To use live MEA
-data sources later, reimplement these functions; callers don't change.
-"""
-
 from __future__ import annotations
 
 import json
@@ -59,3 +53,30 @@ def list_store_ids(data_dir: Path | str | None = None) -> list[str]:
     """Return sorted store ids that have a store JSON file."""
     stores = get_data_dir(data_dir) / "stores"
     return sorted(p.stem for p in stores.glob("*.json"))
+
+
+def load_env_file(path: Path | str | None = None) -> list[str]:
+    """Load ``KEY=VALUE`` lines from a ``.env`` file into ``os.environ``.
+
+    Existing environment variables win (never overridden) and empty values are ignored, so a
+    blank ``OPENAI_API_KEY=`` template line changes nothing. Without ``path`` the first of
+    ``./.env`` and ``<project root>/.env`` that exists is used. Returns the keys that were set.
+    """
+    candidates = [Path(path)] if path else [Path.cwd() / ".env", _PROJECT_ROOT / ".env"]
+    env_path = next((p for p in candidates if p.is_file()), None)
+    if env_path is None:
+        return []
+    loaded: list[str] = []
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.removeprefix("export ").strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key and value and key not in os.environ:
+            os.environ[key] = value
+            loaded.append(key)
+    return loaded

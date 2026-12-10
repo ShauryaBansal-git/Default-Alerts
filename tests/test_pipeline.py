@@ -145,7 +145,7 @@ def test_hinglish_normalization(raw: str, expected: str) -> None:
 
 @pytest.mark.parametrize(("raw", "expected"), [
     ("शर्मा जी का उधार ५ हज़ार हो गया।", "sharma ji ka udhaar 5000 ho gaya"),
-    ("चीनी खत्म हो गई ", "cheenee khatam ho gaee"),
+    ("चीनी खत्म हो गई 😬", "cheenee khatam ho gaee"),
     ("सरिया कितना बचा है?", "sariya kitna bacha hai"),
     ("कपिल स्टील्स का पेमेंट आया क्या", "kapil steels ka payment aaya kya"),
     ("तीन दिन से पेमेंट बाकी है", "3 days se payment pending hai"),
@@ -173,7 +173,7 @@ def _chat(*rows: tuple[str, str, str]) -> StoreChatHistory:
 
 
 def test_seller_mea_separation_and_raw_text_preserved() -> None:
-    raw = "ATTA KHATAM AGAIN!!!   "
+    raw = "ATTA KHATAM AGAIN!!!   😡"
     pre = preprocess_chat(_chat(
         ("seller", "2025-03-01T09:00:00+05:30", raw),
         ("mea", "2025-03-01T09:01:00+05:30", "Noted"),
@@ -421,3 +421,213 @@ def test_no_api_key_means_offline(monkeypatch: pytest.MonkeyPatch) -> None:
     res_true = run_store("store_03", use_llm=True)  # requested but no key: safe offline fallback
     assert res_true.token_usage.mode == "offline-estimate"
     assert llm_refine.estimate_tokens("abcd" * 10) == 10
+
+
+# =========================================================================== alert discovery
+
+
+def _discover_chat(days_delay: int = 4):
+    rows = []
+    for i in range(days_delay):  # uncovered recurring need, frustrated tone
+        rows.append(("seller", f"2025-03-{2 + 4 * i:02d}T10:00:00+05:30", "order abhi tak nahi pahuncha, phir se late hai!!"))
+    for i in range(4):  # covered by PAYMENT_RECEIVED
+        rows.append(("seller", f"2025-03-{3 + 4 * i:02d}T11:00:00+05:30", "payment aaya kya?"))
+    for i in range(4):  # greetings must not count
+        rows.append(("seller", f"2025-03-{1 + 5 * i:02d}T08:00:00+05:30", "good morning"))
+    for i in range(3):  # periodic report requests are a discoverable theme
+        rows.append(("seller", f"2025-03-{5 + 6 * i:02d}T09:00:00+05:30", "aaj ka hisab bhej do"))
+    return _chat(*rows)
+
+
+def test_discovery_finds_uncovered_recurring_theme() -> None:
+    from default_alerts.discovery import discover_store, merge_themes
+
+    store = StoreContext(store_id="s", store_name="S")
+    clusters, stats = discover_store(preprocess_chat(_discover_chat()), store, min_days=3)
+    themes = {t.label: t for t in merge_themes({"s": clusters})}
+    assert "delivery_delay" in themes and "report_digest" in themes
+    delay = themes["delivery_delay"]
+    assert delay.distinct_days == 4 and delay.sentiment_label == "frustrated" and delay.urgency > 0
+    assert all(q in {m.text for m in _discover_chat().messages} for q in delay.quotes)  # verbatim
+    assert not any("payment" in t.representative for t in themes.values())  # covered by a kind
+    assert not any("morning" in t.representative for t in themes.values())  # greeting dropped
+    assert stats["covered"] == 4 and stats["dropped"] == 4
+
+
+def test_discovery_respects_day_gate() -> None:
+    from default_alerts.discovery import discover_store
+
+    store = StoreContext(store_id="s", store_name="S")
+    clusters, _ = discover_store(preprocess_chat(_discover_chat(days_delay=2)), store, min_days=3)
+    assert all(c["label"] != "delivery_delay" for c in clusters)
+
+
+def test_discovery_cli_runs_on_dataset(capsys: pytest.CaptureFixture[str]) -> None:
+    from default_alerts.pipeline import main
+
+    assert main(["--discover", "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["stats"]["clauses"] > 0 and isinstance(payload["themes"], list)
+    assert any(t["label"] == "report_digest" for t in payload["themes"])
+
+
+def _themes():
+    from default_alerts.discovery import discover_store, merge_themes
+
+    clusters, _ = discover_store(preprocess_chat(_discover_chat()), StoreContext(store_id="s", store_name="S"), 3)
+    return merge_themes({"s": clusters})
+
+
+def test_finalize_offline_marks_alertable_themes(catalog, monkeypatch: pytest.MonkeyPatch) -> None:
+    from default_alerts.discovery import finalize_themes
+
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    final, usage = finalize_themes(_themes(), catalog, "x" * 4000, use_llm=None)
+    by = {f.theme.label: f for f in final}
+    assert by["delivery_delay"].verdict.can_be_alert and by["delivery_delay"].source == "offline"
+    assert usage.mode == "offline-estimate" and usage.calls == 0 and usage.sent_tokens < usage.baseline_tokens
+    assert final[0].verdict.can_be_alert  # accepted candidates are listed first
+
+
+def test_finalize_llm_validates_verdicts(catalog) -> None:
+    from default_alerts.discovery import DiscoveryResponse, ThemeVerdict, finalize_themes
+
+    themes = _themes()
+    resp = DiscoveryResponse(verdicts=[
+        ThemeVerdict(theme_id=0, can_be_alert=True, alert_name="Late delivery alert " * 10,
+                     trigger="Order not delivered after the promised date", data_needed=["promised delivery date"],
+                     maps_to_existing_kind="CUSTOM_KIND", priority="urgent!!", reason="r " * 400),
+        ThemeVerdict(theme_id=99, can_be_alert=True, alert_name="ghost"),  # unknown id is ignored
+    ])
+    fake = _FakeLLM(resp)
+    final, usage = finalize_themes(themes, catalog, "x" * 4000, llm=fake)
+    assert fake.calls == 1 and usage.mode == "live" and (usage.prompt_tokens, usage.completion_tokens) == (700, 90)
+    first = next(f for f in final if f.source == "llm")
+    v = first.verdict
+    assert v.maps_to_existing_kind is None and v.priority == "low"  # invalid values are normalized
+    assert len(v.alert_name) <= 60 and len(v.reason) <= 240
+    assert all(f.source == "offline" for f in final if f is not first)  # unanswered themes fall back
+    assert all(f.verdict.alert_name != "ghost" for f in final)
+
+
+def test_finalize_accepts_valid_existing_kind_and_can_reject(catalog) -> None:
+    from default_alerts.discovery import DiscoveryResponse, ThemeVerdict, finalize_themes
+
+    themes = _themes()
+    resp = DiscoveryResponse(verdicts=[
+        ThemeVerdict(theme_id=i, can_be_alert=(i == 0), alert_name="A", trigger="T",
+                     maps_to_existing_kind="NEW_ORDER", priority="high", reason="ok")
+        for i in range(len(themes))])
+    final, _ = finalize_themes(themes, catalog, llm=_FakeLLM(resp))
+    assert sum(f.verdict.can_be_alert for f in final) == 1
+    accepted = final[0]
+    assert accepted.verdict.maps_to_existing_kind == "NEW_ORDER" and accepted.verdict.priority == "high"
+    assert all(f.verdict.alert_name == "" for f in final[1:])  # rejected themes carry no alert fields
+
+
+def test_finalize_failure_fallback_and_no_themes(catalog) -> None:
+    from default_alerts.discovery import finalize_themes
+
+    final, usage = finalize_themes(_themes(), catalog, llm=_FakeLLM(error=RuntimeError("down")))
+    assert final and all(f.source == "offline" for f in final) and usage.mode == "offline-estimate"
+    fake = _FakeLLM()
+    none, usage0 = finalize_themes([], catalog, llm=fake)
+    assert none == [] and fake.calls == 0 and usage0.sent_tokens == 0
+
+
+# =========================================================================== backend adapter (assumed API)
+
+
+def test_build_request_shape_and_never_enabled(results, catalog) -> None:
+    from default_alerts.backend import AlertRequest, build_request
+
+    sug = next(s for s in results["store_25"].suggestions if s.kind == AlertKind.OVERDUE_INVOICES)
+    body = build_request("store_25", sug, catalog).body()
+    assert body["storeId"] == "store_25" and body["kind"] == "OVERDUE_INVOICES"
+    assert body["settings"] == {"days": 30, "customerId": "c_kapil_steels"}
+    assert (body["channel"], body["enabled"], body["status"]) == ("IN_APP", False, "SUGGESTED")
+    assert body["metadata"]["source"] == "default-alerts" and body["metadata"]["distinctDays"] == 4
+    with pytest.raises(ValidationError):
+        AlertRequest(storeId="s", kind="NEW_ORDER", enabled=True,
+                     metadata={"score": 0.5, "reason": "r", "distinctDays": 3})
+
+
+def test_needs_pick_is_skipped_until_seller_picks(results, catalog) -> None:
+    from default_alerts.backend import SkipSuggestion, build_request
+
+    sug = next(s for s in results["store_25"].suggestions if s.needs_pick)
+    with pytest.raises(SkipSuggestion, match="pick customerId"):
+        build_request("store_25", sug, catalog)
+    with pytest.raises(SkipSuggestion, match="not one of"):
+        build_request("store_25", sug, catalog, {"customerId": "c_sharma"})
+    req = build_request("store_25", sug, catalog, {"customerId": "c_kapil_traders"})
+    assert req.settings == {"customerId": "c_kapil_traders"}
+
+
+def test_submit_is_dry_run_by_default_and_reports_skips(results, catalog) -> None:
+    from default_alerts.backend import DryRunClient, submit_suggestions
+
+    report = submit_suggestions(results["store_25"], catalog)
+    assert len(report.requests) == 2 and len(report.skipped) == 1
+    assert report.skipped[0]["kind"] == "PAYMENT_RECEIVED" and all(r.status == 0 for r in report.results)
+    client = DryRunClient()
+    picked = submit_suggestions(results["store_25"], catalog, client, picks={
+        i: {"customerId": "c_kapil_steels"} for i, s in enumerate(results["store_25"].suggestions) if s.needs_pick})
+    assert len(picked.requests) == 3 and not picked.skipped and len(client.sent) == 3
+
+
+def test_http_client_with_fake_transport(results, catalog) -> None:
+    from default_alerts.backend import HttpAlertClient, submit_suggestions
+
+    calls = []
+
+    def fake_post(url, headers, body):
+        calls.append((url, headers, json.loads(body)))
+        return (201, "created") if len(calls) == 1 else (422, "invalid")
+
+    client = HttpAlertClient("https://api.example.test/", "tok", post=fake_post)
+    report = submit_suggestions(results["store_25"], catalog, client)
+    assert calls[0][0] == "https://api.example.test/stores/store_25/alerts"
+    assert calls[0][1]["Authorization"] == "Bearer tok" and calls[0][2]["enabled"] is False
+    assert [r.ok for r in report.results] == [True, False] and report.results[1].status == 422
+
+    def boom(url, headers, body):
+        raise OSError("connection refused")
+    bad = submit_suggestions(results["store_25"], catalog, HttpAlertClient("https://x.test", post=boom))
+    assert all(not r.ok and "refused" in r.body for r in bad.results)
+
+
+def test_http_client_requires_url_and_cli_paths(monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+    from default_alerts.backend import HttpAlertClient
+    from default_alerts.pipeline import main
+
+    monkeypatch.delenv("ALERTS_API_URL", raising=False)
+    with pytest.raises(ValueError):
+        HttpAlertClient()
+    assert main(["--store", "store_25", "--submit", "--send"]) == 2  # refuses to send without a URL
+    capsys.readouterr()
+    assert main(["--store", "store_25", "--submit"]) == 0  # dry run
+    out = capsys.readouterr()
+    assert "DRY RUN" in out.err and json.loads(out.out)["requests"][0]["status"] == "SUGGESTED"
+
+
+# =========================================================================== .env loading
+
+
+def test_env_file_loading(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from default_alerts.loaders import load_env_file
+
+    for k in ("T_KEY", "T_QUOTED", "T_EXPORT", "T_KEEP", "T_EMPTY"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("T_KEEP", "from-shell")
+    env = tmp_path / ".env"
+    env.write_text('# comment\nT_KEY=abc123\nT_QUOTED="quoted value"\nexport T_EXPORT=exp\n'
+                   "T_KEEP=from-file\nT_EMPTY=\nnot a line\n", encoding="utf-8")
+    loaded = load_env_file(env)
+    import os
+    assert sorted(loaded) == ["T_EXPORT", "T_KEY", "T_QUOTED"]
+    assert (os.environ["T_KEY"], os.environ["T_QUOTED"], os.environ["T_EXPORT"]) == ("abc123", "quoted value", "exp")
+    assert os.environ["T_KEEP"] == "from-shell"  # real environment wins
+    assert "T_EMPTY" not in os.environ and load_env_file(tmp_path / "missing.env") == []
+    for k in ("T_KEY", "T_QUOTED", "T_EXPORT"):
+        monkeypatch.delenv(k, raising=False)

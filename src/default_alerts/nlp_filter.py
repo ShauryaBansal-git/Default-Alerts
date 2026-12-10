@@ -1,12 +1,3 @@
-"""Stage 2 — noise filtering, clause splitting, n-gram clustering & the distinct-day gate.
-
-Zero LLM cost. Greetings, acknowledgements and periodic report requests are removed with
-rules plus a small TF-IDF + LogisticRegression intent classifier trained on *generalized
-synthetic prototypes* (no store sentences). Surviving clauses are clustered with word and
-character n-gram TF-IDF; clusters seen on fewer than ``minDistinctDays`` calendar days are
-discarded before any entity extraction or LLM work.
-"""
-
 from __future__ import annotations
 
 import itertools

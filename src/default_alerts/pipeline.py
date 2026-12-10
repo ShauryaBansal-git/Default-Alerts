@@ -10,6 +10,7 @@ from typing import Any
 from . import llm_refine, ranking
 from .loaders import (
     list_store_ids,
+    load_env_file,
     load_alert_catalog,
     load_expected,
     load_store_chats,
@@ -132,20 +133,78 @@ def format_summary(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def run_discovery(data_dir: Path | str | None = None, min_days: int | None = None) -> tuple[list[Any], dict[str, int]]:
+    """Find recurring seller needs not covered by any catalog kind, across all stores."""
+    from .discovery import discover_store, merge_themes
+
+    catalog = load_alert_catalog()
+    days = min_days or catalog.min_distinct_days
+    per_store: dict[str, list[dict[str, Any]]] = {}
+    totals = {"clauses": 0, "covered": 0, "dropped": 0, "uncovered": 0}
+    for sid in list_store_ids(data_dir):
+        pre = preprocess_chat(load_store_chats(sid, data_dir))
+        clusters, stats = discover_store(pre, load_store_context(sid, data_dir), days)
+        per_store[sid] = clusters
+        for k, v in stats.items():
+            totals[k] += v
+    return merge_themes(per_store), totals
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI: ``default-alerts [--store ID | --all] [--data-dir DIR] [--use-llm]``."""
     parser = argparse.ArgumentParser(prog="default-alerts", description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--store", help="run one store and print its suggestions as JSON")
     group.add_argument("--all", action="store_true", help="evaluate every store (default)")
+    group.add_argument("--discover", action="store_true",
+                       help="list recurring needs no alert kind covers, then finalize which can be alerts "
+                            "(LLM with --use-llm, offline heuristic otherwise)")
+    parser.add_argument("--submit", action="store_true",
+                        help="with --store: build alert-creation requests (dry run, nothing is sent)")
+    parser.add_argument("--send", action="store_true",
+                        help="with --submit: really POST to ALERTS_API_URL (assumed API contract)")
+    parser.add_argument("--min-days", type=int, help="distinct-day gate for --discover (default: catalog)")
+    parser.add_argument("--json", action="store_true", help="JSON output for --discover")
     parser.add_argument("--data-dir", help="directory with stores/, chats/, expected/")
     parser.add_argument("--use-llm", action="store_true",
                         help="call ChatOpenAI (needs OPENAI_API_KEY); default is offline")
     args = parser.parse_args(argv)
+    load_env_file()  # picks up OPENAI_API_KEY etc. from .env (real env vars take priority)
     use_llm = True if args.use_llm else False
 
+    if args.discover:
+        from .discovery import finalize_themes, format_finalized, format_themes
+
+        themes, stats = run_discovery(args.data_dir, args.min_days)
+        baseline = json.dumps([
+            [m.text for m in load_store_chats(sid, args.data_dir).messages]
+            for sid in list_store_ids(args.data_dir)], ensure_ascii=False)
+        final, usage = finalize_themes(themes, load_alert_catalog(), baseline, use_llm=use_llm)
+        if args.json:
+            print(json.dumps({"stats": stats, "themes": [t.model_dump() for t in themes],
+                              "final": [f.model_dump() for f in final],
+                              "token_usage": usage.model_dump()}, ensure_ascii=False, indent=2))
+        else:
+            print(format_themes(themes, stats))
+            print("=" * 72)
+            print(format_finalized(final, usage))
+        return 0
     if args.store:
         result = run_store(args.store, args.data_dir, use_llm=use_llm)
+        if args.submit:
+            from .backend import HttpAlertClient, submit_suggestions
+
+            try:
+                client = HttpAlertClient() if args.send else None
+            except ValueError as exc:
+                print(f"error: {exc}", file=sys.stderr)
+                return 2
+            report = submit_suggestions(result, load_alert_catalog(), client)
+            mode = "SENT" if args.send else "DRY RUN (nothing sent)"
+            print(f"# {mode}: {len(report.requests)} request(s), {len(report.skipped)} skipped",
+                  file=sys.stderr)
+            print(json.dumps(report.model_dump(mode="json"), ensure_ascii=False, indent=2))
+            return 0 if all(r.ok for r in report.results) else 1
         print(json.dumps(result.model_dump(mode="json", by_alias=True), ensure_ascii=False, indent=2))
         return 0
     print(format_summary(evaluate_all(args.data_dir, use_llm=use_llm)))

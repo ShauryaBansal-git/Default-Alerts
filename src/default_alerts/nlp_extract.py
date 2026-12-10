@@ -1,11 +1,3 @@
-"""Stage 3 — kind scoring, entity resolution (rapidfuzz) and slot extraction. Zero LLM cost.
-
-Clauses that survived Stage 2 are scored against the six catalog kinds with domain-aligned
-lexical signals, grouped into habits (kind + entity / status), re-checked against the
-distinct-day gate, matched against the store's items/customers (with ``needsPick`` when a
-mention is ambiguous) and given explicit numeric slots (``days``, ``minAmount``, ``below``).
-"""
-
 from __future__ import annotations
 
 import re
