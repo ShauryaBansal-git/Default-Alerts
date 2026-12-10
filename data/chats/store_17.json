@@ -1,0 +1,420 @@
+{
+  "store_id": "store_17",
+  "messages": [
+    {
+      "from": "seller",
+      "at": "2025-03-01T11:14:00+05:30",
+      "text": "barcode scanner connect nahi ho raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T12:59:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-02T13:00:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T08:40:00+05:30",
+      "text": "type c charger ka stock khatam?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T09:45:00+05:30",
+      "text": "aaj ka hisab bhej do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T16:38:00+05:30",
+      "text": "charger ka stock khatam?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-03T16:39:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T15:42:00+05:30",
+      "text": "phone cover stock out hai kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T21:28:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T09:08:00+05:30",
+      "text": "earbuds stock check karo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T16:04:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T19:48:00+05:30",
+      "text": "earbud kitna maal bacha hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T21:19:00+05:30",
+      "text": "ok thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T10:54:00+05:30",
+      "text": "mere phone ka storage full hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T21:07:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T15:10:00+05:30",
+      "text": "invoice 4521 ki copy bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T18:44:00+05:30",
+      "text": "charger ka stock khatam?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-08T20:38:00+05:30",
+      "text": "visiting card ka design bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-09T20:12:00+05:30",
+      "text": "naya employee join kiya hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T13:47:00+05:30",
+      "text": "koi payment aaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-11T13:48:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T15:03:00+05:30",
+      "text": "type c charger stock out hai kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T21:17:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T21:47:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T18:15:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T08:09:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T08:30:00+05:30",
+      "text": "hello"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T21:38:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T09:03:00+05:30",
+      "text": "bill mein discount kaise dalu"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T18:16:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-14T18:17:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T13:57:00+05:30",
+      "text": "earbud stock check karo"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-15T13:58:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T14:18:00+05:30",
+      "text": "bill ka format theek kar do"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-15T14:19:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T14:11:00+05:30",
+      "text": "paisa aaya kya aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T21:15:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T08:11:00+05:30",
+      "text": "Payment aaya?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T18:35:00+05:30",
+      "text": "delivery boy ka number do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T08:05:00+05:30",
+      "text": "earbud kitna maal bacha hai aaj"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-19T08:06:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T09:20:00+05:30",
+      "text": "charger nahi hai stock mein kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T10:36:00+05:30",
+      "text": "earbud kitna maal bacha hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T16:18:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T21:41:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T14:41:00+05:30",
+      "text": "Phone cover khatam to nahi hua?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-21T14:42:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T16:36:00+05:30",
+      "text": "barcode scanner connect nahi ho raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T21:25:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T08:19:00+05:30",
+      "text": "Hi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T11:27:00+05:30",
+      "text": "type c charger ka stock khatam?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-22T11:28:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T08:26:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T18:08:00+05:30",
+      "text": "cover khatam ho gaya kya?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T20:00:00+05:30",
+      "text": "wo photo bheji thi dekh lena"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T08:46:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T09:52:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T09:58:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-24T09:59:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T15:57:00+05:30",
+      "text": "mera password reset karo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T08:41:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T13:53:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-25T13:54:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T18:20:00+05:30",
+      "text": "bhai ek kaam tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-25T18:21:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T13:58:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-26T13:59:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T15:20:00+05:30",
+      "text": "kisi ka payment mila?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T08:17:00+05:30",
+      "text": "Hi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T10:06:00+05:30",
+      "text": "earbuds ka stock kitna hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T15:21:00+05:30",
+      "text": "weekly sale report chahiye"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T08:01:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T19:51:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-28T19:52:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T13:48:00+05:30",
+      "text": "shop ka sign board lagwana hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T08:41:00+05:30",
+      "text": "hello"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T09:19:00+05:30",
+      "text": "bill mein discount kaise dalu"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T09:30:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-30T09:31:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T13:43:00+05:30",
+      "text": "Phone cover stock out hai kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T16:32:00+05:30",
+      "text": "earbud ka stock kitna hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-30T16:33:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T21:45:00+05:30",
+      "text": "done"
+    }
+  ]
+}

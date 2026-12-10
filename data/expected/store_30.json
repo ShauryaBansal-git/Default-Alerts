@@ -1,0 +1,26 @@
+{
+  "store_id": "store_30",
+  "suggestions": [
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_chini"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 10
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "cancelled"
+      },
+      "needsPick": false
+    }
+  ]
+}

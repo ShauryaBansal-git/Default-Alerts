@@ -1,0 +1,28 @@
+{
+  "store_id": "store_16",
+  "suggestions": [
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "cancelled",
+        "customerId": "c_neha"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "NEW_ORDER",
+      "settings": {
+        "customerId": "c_neha"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 7,
+        "customerId": "c_pooja"
+      },
+      "needsPick": false
+    }
+  ]
+}

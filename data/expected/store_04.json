@@ -1,0 +1,13 @@
+{
+  "store_id": "store_04",
+  "suggestions": [
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 30,
+        "customerId": "c_mehta"
+      },
+      "needsPick": false
+    }
+  ]
+}

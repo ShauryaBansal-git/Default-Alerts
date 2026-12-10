@@ -1,0 +1,28 @@
+{
+  "store_id": "store_18",
+  "store_name": "Agarwal Wholesale",
+  "items": [
+    {
+      "id": "i_flour",
+      "name": "MAIDA 50KG",
+      "usualStock": 30
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_rahul",
+      "name": "RAHUL MOBILES"
+    },
+    {
+      "id": "c_anil",
+      "name": "ANIL ENTERPRISES"
+    },
+    {
+      "id": "c_vikram",
+      "name": "VIKRAM SINGH"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

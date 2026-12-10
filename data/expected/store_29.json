@@ -1,0 +1,27 @@
+{
+  "store_id": "store_29",
+  "suggestions": [
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {
+        "customerId": "c_sh_agency"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 45
+      },
+      "needsPick": true
+    },
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_butter500",
+        "below": 12
+      },
+      "needsPick": false
+    }
+  ]
+}

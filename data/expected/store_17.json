@@ -1,0 +1,32 @@
+{
+  "store_id": "store_17",
+  "suggestions": [
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_charger"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_cover"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_earbuds",
+        "below": 10
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

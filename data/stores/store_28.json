@@ -1,0 +1,29 @@
+{
+  "store_id": "store_28",
+  "store_name": "Typo Multi Mart",
+  "items": [
+    {
+      "id": "i_atta",
+      "name": "ATTA 5KG",
+      "usualStock": 50
+    },
+    {
+      "id": "i_chini",
+      "name": "CHINI 1KG",
+      "usualStock": 40
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_sharma",
+      "name": "SHARMA TRADERS"
+    },
+    {
+      "id": "c_verma",
+      "name": "VERMA HARDWARE"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

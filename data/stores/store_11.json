@@ -1,0 +1,36 @@
+{
+  "store_id": "store_11",
+  "store_name": "Pooja Medical",
+  "items": [
+    {
+      "id": "i_para",
+      "name": "PARACETAMOL 500",
+      "usualStock": 200
+    },
+    {
+      "id": "i_syrup",
+      "name": "COUGH SYRUP",
+      "usualStock": 50
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_rahul",
+      "name": "RAHUL MOBILES"
+    }
+  ],
+  "alerts": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_para"
+      }
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {}
+    }
+  ],
+  "turnedOff": [],
+  "declined": []
+}

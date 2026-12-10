@@ -1,0 +1,29 @@
+{
+  "store_id": "store_23",
+  "store_name": "Multi Topic Traders",
+  "items": [
+    {
+      "id": "i_8mm",
+      "name": "8MM SARIYA",
+      "usualStock": 100
+    },
+    {
+      "id": "i_cement",
+      "name": "PPC CEMENT",
+      "usualStock": 60
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_sharma",
+      "name": "SHARMA TRADERS"
+    },
+    {
+      "id": "c_verma",
+      "name": "VERMA HARDWARE"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

@@ -1,0 +1,12 @@
+{
+  "store_id": "store_06",
+  "suggestions": [
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "delivered"
+      },
+      "needsPick": false
+    }
+  ]
+}

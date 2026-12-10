@@ -1,0 +1,20 @@
+{
+  "store_id": "store_15",
+  "suggestions": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_syrup",
+        "below": 25
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {
+        "minAmount": 10000
+      },
+      "needsPick": false
+    }
+  ]
+}

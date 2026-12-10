@@ -1,0 +1,33 @@
+{
+  "store_id": "store_03",
+  "store_name": "Gupta Electricals",
+  "items": [
+    {
+      "id": "i_bulb",
+      "name": "LED BULB 9W",
+      "usualStock": 100
+    },
+    {
+      "id": "i_fan",
+      "name": "CEILING FAN",
+      "usualStock": 15
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_verma",
+      "name": "VERMA HARDWARE"
+    },
+    {
+      "id": "c_gupta",
+      "name": "GUPTA SONS"
+    },
+    {
+      "id": "c_mehta",
+      "name": "MEHTA BROTHERS"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

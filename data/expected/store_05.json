@@ -1,0 +1,10 @@
+{
+  "store_id": "store_05",
+  "suggestions": [
+    {
+      "kind": "NEW_ORDER",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

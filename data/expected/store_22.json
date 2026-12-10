@@ -1,0 +1,27 @@
+{
+  "store_id": "store_22",
+  "suggestions": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_atta",
+        "below": 12
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {
+        "customerId": "c_gupta"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 15
+      },
+      "needsPick": false
+    }
+  ]
+}

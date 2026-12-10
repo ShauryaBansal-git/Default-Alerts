@@ -1,0 +1,20 @@
+{
+  "store_id": "store_10",
+  "store_name": "Meena Textiles",
+  "items": [
+    {
+      "id": "i_saree",
+      "name": "COTTON SAREE",
+      "usualStock": 60
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_sunita",
+      "name": "SUNITA DEVI"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

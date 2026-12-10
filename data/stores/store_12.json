@@ -1,0 +1,20 @@
+{
+  "store_id": "store_12",
+  "store_name": "Chai Point Kirana",
+  "items": [
+    {
+      "id": "i_tea",
+      "name": "TATA TEA 500G",
+      "usualStock": 30
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_arjun",
+      "name": "ARJUN MOTORS"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

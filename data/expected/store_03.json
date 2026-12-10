@@ -1,0 +1,12 @@
+{
+  "store_id": "store_03",
+  "suggestions": [
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {
+        "customerId": "c_verma"
+      },
+      "needsPick": false
+    }
+  ]
+}

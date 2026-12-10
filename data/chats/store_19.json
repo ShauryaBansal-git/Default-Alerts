@@ -1,0 +1,395 @@
+{
+  "store_id": "store_19",
+  "messages": [
+    {
+      "from": "seller",
+      "at": "2025-03-01T08:00:00+05:30",
+      "text": "Good morning sir"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-01T08:48:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-01T09:44:00+05:30",
+      "text": "fortune oil stock check karo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-01T16:52:00+05:30",
+      "text": "bhai fortune oil ka stock batao"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-01T16:53:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-01T16:58:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-01T16:59:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-01T20:34:00+05:30",
+      "text": "printer nahi chal raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T10:02:00+05:30",
+      "text": "fortune oil kitna maal bacha hai aaj"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-02T10:03:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T16:03:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-02T16:04:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T19:30:00+05:30",
+      "text": "Fortune oil ka stock khatam?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-02T19:31:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T21:25:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T12:30:00+05:30",
+      "text": "naya employee join kiya hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-03T12:31:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T21:05:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T16:11:00+05:30",
+      "text": "oil khatam ho gaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-05T16:12:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T16:48:00+05:30",
+      "text": "Fortune oil nahi hai stock mein kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T15:25:00+05:30",
+      "text": "WhatsApp group bana diya"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-06T15:26:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T12:31:00+05:30",
+      "text": "barcode scanner connect nahi ho raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T21:28:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-08T17:05:00+05:30",
+      "text": "kisi ka payment mila?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T12:48:00+05:30",
+      "text": "kal dukaan band rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T15:16:00+05:30",
+      "text": "daily morning report bhejna"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T21:50:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T08:22:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T13:07:00+05:30",
+      "text": "fortune oil stock check karo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T19:00:00+05:30",
+      "text": "oil ka stock kitna hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T09:19:00+05:30",
+      "text": "GST number kya hai apna"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T18:44:00+05:30",
+      "text": "koi payment aaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-12T18:45:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T19:21:00+05:30",
+      "text": "fortune oil stock out hai kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T21:19:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T10:31:00+05:30",
+      "text": "wo photo bheji thi dekh lena"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T10:07:00+05:30",
+      "text": "WhatsApp group bana diya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T10:23:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-15T10:24:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T18:38:00+05:30",
+      "text": "aaj bahut bheed thi dukaan mein"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T21:11:00+05:30",
+      "text": "accha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T21:26:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T14:13:00+05:30",
+      "text": "koi payment aaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-16T14:14:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T17:53:00+05:30",
+      "text": "invoice 4521 ki copy bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T21:13:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T08:45:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T08:13:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T08:45:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T13:06:00+05:30",
+      "text": "bill ka format theek kar do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T08:27:00+05:30",
+      "text": "ram ram"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T13:10:00+05:30",
+      "text": "mere phone ka storage full hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-20T13:11:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T20:10:00+05:30",
+      "text": "labels print karne hain"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T20:32:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-20T20:33:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T13:52:00+05:30",
+      "text": "is mahine ki total sale batao"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T14:14:00+05:30",
+      "text": "oil nahi hai stock mein kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T10:00:00+05:30",
+      "text": "shop ka timing change karna hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T14:58:00+05:30",
+      "text": "kal chhutti rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T08:18:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T14:31:00+05:30",
+      "text": "payment aaya?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T09:00:00+05:30",
+      "text": "naya employee join kiya hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T08:12:00+05:30",
+      "text": "Good morning sir"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T18:14:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T19:20:00+05:30",
+      "text": "barcode scanner connect nahi ho raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T21:35:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T13:22:00+05:30",
+      "text": "kal dukaan band rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T14:33:00+05:30",
+      "text": "fortune oil stock check karo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T08:22:00+05:30",
+      "text": "Hi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T14:07:00+05:30",
+      "text": "shop ka timing change karna hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T15:41:00+05:30",
+      "text": "oil kitna bacha hai?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-30T15:42:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T17:44:00+05:30",
+      "text": "oil stock check karo"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-30T17:45:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T21:39:00+05:30",
+      "text": "ok thanks"
+    }
+  ]
+}

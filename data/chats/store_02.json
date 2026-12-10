@@ -1,0 +1,335 @@
+{
+  "store_id": "store_02",
+  "messages": [
+    {
+      "from": "seller",
+      "at": "2025-03-02T11:04:00+05:30",
+      "text": "mere phone ka storage full hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T13:13:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T21:35:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T08:08:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T10:06:00+05:30",
+      "text": "visiting card ka design bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T16:44:00+05:30",
+      "text": "total collection batao"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T18:26:00+05:30",
+      "text": "wo photo bheji thi dekh lena"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T10:39:00+05:30",
+      "text": "app mein photo kaise lagate hain"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T11:19:00+05:30",
+      "text": "cement stock out hai kya"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-05T11:20:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T12:00:00+05:30",
+      "text": "kal subah jaldi aana hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T18:46:00+05:30",
+      "text": "aaj ka hisab bhej do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T20:31:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T21:02:00+05:30",
+      "text": "ok thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T16:30:00+05:30",
+      "text": "barcode scanner connect nahi ho raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T19:52:00+05:30",
+      "text": "barcode scanner connect nahi ho raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-08T21:47:00+05:30",
+      "text": "ok thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T21:07:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T15:09:00+05:30",
+      "text": "price list update karni hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T14:56:00+05:30",
+      "text": "naya employee join kiya hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T15:17:00+05:30",
+      "text": "GST number kya hai apna"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T21:04:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T21:31:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T10:16:00+05:30",
+      "text": "bill ka format theek kar do"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-14T10:17:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T20:39:00+05:30",
+      "text": "naya employee join kiya hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T11:15:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T18:14:00+05:30",
+      "text": "shop ka sign board lagwana hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-15T18:15:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T08:42:00+05:30",
+      "text": "ram ram"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T08:44:00+05:30",
+      "text": "ram ram"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T21:15:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T08:00:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T08:03:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T08:36:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T12:57:00+05:30",
+      "text": "ppc cement khatam ho gaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-18T12:58:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T14:27:00+05:30",
+      "text": "cement khatam ho gaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-18T14:28:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T11:21:00+05:30",
+      "text": "ppc cement nahi hai stock mein kya"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-20T11:22:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T18:37:00+05:30",
+      "text": "Ppc cement khatam to nahi hua?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-20T18:38:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T17:36:00+05:30",
+      "text": "cement khatam ho gaya kya?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T19:53:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-21T19:54:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T08:50:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T20:15:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T15:50:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T16:02:00+05:30",
+      "text": "printer nahi chal raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T19:59:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-23T20:00:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T10:24:00+05:30",
+      "text": "GST number kya hai apna"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T13:30:00+05:30",
+      "text": "delivery boy ka number do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T18:17:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-24T18:18:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T21:01:00+05:30",
+      "text": "ok thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T21:25:00+05:30",
+      "text": "ok thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T08:26:00+05:30",
+      "text": "hello"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T20:52:00+05:30",
+      "text": "mujhe tutorial video chahiye"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-26T20:53:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T11:40:00+05:30",
+      "text": "cement khatam ho gaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-28T11:41:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T14:44:00+05:30",
+      "text": "kal dukaan band rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T15:00:00+05:30",
+      "text": "Ppc cement khatam ho gaya kya?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T21:43:00+05:30",
+      "text": "thanks"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "store_id": "store_24",
+  "suggestions": [
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {},
+      "needsPick": false
+    },
+    {
+      "kind": "NEW_ORDER",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

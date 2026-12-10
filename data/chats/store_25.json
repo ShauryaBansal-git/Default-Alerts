@@ -1,0 +1,355 @@
+{
+  "store_id": "store_25",
+  "messages": [
+    {
+      "from": "seller",
+      "at": "2025-03-01T21:06:00+05:30",
+      "text": "done"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T21:29:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T21:16:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T18:30:00+05:30",
+      "text": "kal subah jaldi aana hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-04T18:31:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T20:52:00+05:30",
+      "text": "bhai ek kaam tha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T13:27:00+05:30",
+      "text": "mujhe tutorial video chahiye"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T15:37:00+05:30",
+      "text": "Kapil ne payment kiya kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T17:07:00+05:30",
+      "text": "mere phone ka storage full hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-05T17:08:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T08:52:00+05:30",
+      "text": "kapil steels ka 30 din purana balance pending hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T09:06:00+05:30",
+      "text": "bhai ek kaam tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-06T09:07:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T14:22:00+05:30",
+      "text": "shop ka sign board lagwana hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T16:47:00+05:30",
+      "text": "aaj thoda late khulegi dukaan"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T17:05:00+05:30",
+      "text": "aaj bahut bheed thi dukaan mein"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T08:36:00+05:30",
+      "text": "new order mila kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T20:36:00+05:30",
+      "text": "kal dukaan band rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T20:38:00+05:30",
+      "text": "invoice 4521 ki copy bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-07T21:43:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-08T21:36:00+05:30",
+      "text": "done"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-09T13:09:00+05:30",
+      "text": "Kapil ka payment aaya kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-09T13:10:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T09:23:00+05:30",
+      "text": "price list update karni hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T15:33:00+05:30",
+      "text": "naya order aaya kya?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T08:23:00+05:30",
+      "text": "namaste"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T21:06:00+05:30",
+      "text": "done"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T09:35:00+05:30",
+      "text": "Koi new order aaya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-12T09:36:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T14:06:00+05:30",
+      "text": "visiting card ka design bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T21:17:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T08:21:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T14:45:00+05:30",
+      "text": "kal subah jaldi aana hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T15:15:00+05:30",
+      "text": "bill ka format theek kar do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T17:01:00+05:30",
+      "text": "naya employee join kiya hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T08:09:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T13:01:00+05:30",
+      "text": "kal chhutti rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T12:24:00+05:30",
+      "text": "aaj thoda late khulegi dukaan"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T18:12:00+05:30",
+      "text": "order aaya kya aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T08:04:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T08:13:00+05:30",
+      "text": "shop ka timing change karna hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T08:21:00+05:30",
+      "text": "ram ram"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T11:19:00+05:30",
+      "text": "Kapil steels ka 30 din se pending hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T11:23:00+05:30",
+      "text": "delivery boy ka number do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T11:37:00+05:30",
+      "text": "kapil steels ka 30 din purana balance pending hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T11:53:00+05:30",
+      "text": "delivery boy ka number do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T12:41:00+05:30",
+      "text": "kapil ne payment kiya kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T15:28:00+05:30",
+      "text": "monthly summary bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T20:51:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-19T20:52:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T08:52:00+05:30",
+      "text": "shop ka timing change karna hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T09:25:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T20:59:00+05:30",
+      "text": "festival offer kab aayega"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T15:46:00+05:30",
+      "text": "aaj ka hisab bhej do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T18:23:00+05:30",
+      "text": "kapil steels ka 30 din se pending hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-22T18:24:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T21:50:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T21:50:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T08:42:00+05:30",
+      "text": "hello"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T21:24:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T08:40:00+05:30",
+      "text": "hello"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T08:31:00+05:30",
+      "text": "payment aaya kapil ka?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T08:22:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T20:35:00+05:30",
+      "text": "app update karna padega kya"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-29T20:36:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T09:46:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T10:49:00+05:30",
+      "text": "kapil steels ka udhaar 30 din se baaki hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-30T10:50:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T17:26:00+05:30",
+      "text": "kapil ka paisa aa gaya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-30T17:27:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    }
+  ]
+}

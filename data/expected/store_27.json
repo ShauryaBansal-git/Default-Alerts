@@ -1,0 +1,25 @@
+{
+  "store_id": "store_27",
+  "suggestions": [
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_cement"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 30,
+        "customerId": "c_sharma"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

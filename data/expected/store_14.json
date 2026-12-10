@@ -1,0 +1,26 @@
+{
+  "store_id": "store_14",
+  "suggestions": [
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_salt"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 30
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "delivered"
+      },
+      "needsPick": false
+    }
+  ]
+}

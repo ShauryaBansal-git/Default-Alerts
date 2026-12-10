@@ -1,0 +1,24 @@
+{
+  "store_id": "store_05",
+  "store_name": "Anil Footwear",
+  "items": [
+    {
+      "id": "i_sandal",
+      "name": "LEATHER SANDAL",
+      "usualStock": 25
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_deepak",
+      "name": "DEEPAK PAINTS"
+    },
+    {
+      "id": "c_meena",
+      "name": "MEENA TEXTILES"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

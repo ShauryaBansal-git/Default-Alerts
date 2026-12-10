@@ -1,0 +1,43 @@
+{
+  "defaultChannel": "IN_APP",
+  "maxSuggestions": 5,
+  "minDistinctDays": 3,
+  "alertKinds": [
+    {
+      "kind": "NEW_ORDER",
+      "description": "Notify the seller when a new order arrives, optionally only for one customer or above an amount.",
+      "allowedSettings": ["customerId", "minAmount"],
+      "requiredSettings": []
+    },
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "description": "Notify the seller when an order reaches a given status (e.g. delivered, cancelled), optionally for one customer.",
+      "allowedSettings": ["status", "customerId"],
+      "requiredSettings": ["status"]
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "description": "Notify the seller when a payment is received, optionally from one customer or above an amount.",
+      "allowedSettings": ["customerId", "minAmount"],
+      "requiredSettings": []
+    },
+    {
+      "kind": "LOW_STOCK",
+      "description": "Notify the seller when an item's stock falls below a quantity.",
+      "allowedSettings": ["itemId", "below"],
+      "requiredSettings": ["itemId"]
+    },
+    {
+      "kind": "OUT_OF_STOCK",
+      "description": "Notify the seller when an item runs out of stock.",
+      "allowedSettings": ["itemId"],
+      "requiredSettings": ["itemId"]
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "description": "Notify the seller about invoices unpaid for more than a number of days, optionally for one customer.",
+      "allowedSettings": ["days", "customerId"],
+      "requiredSettings": ["days"]
+    }
+  ]
+}

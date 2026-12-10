@@ -1,0 +1,30 @@
+{
+  "store_id": "store_17",
+  "store_name": "Rahul Mobiles",
+  "items": [
+    {
+      "id": "i_charger",
+      "name": "TYPE-C CHARGER",
+      "usualStock": 60
+    },
+    {
+      "id": "i_cover",
+      "name": "PHONE COVER",
+      "usualStock": 100
+    },
+    {
+      "id": "i_earbuds",
+      "name": "EARBUDS",
+      "usualStock": 50
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_sunil",
+      "name": "SUNIL TELECOM"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

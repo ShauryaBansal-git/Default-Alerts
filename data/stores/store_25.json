@@ -1,0 +1,28 @@
+{
+  "store_id": "store_25",
+  "store_name": "Kapil Steel Dealers",
+  "items": [
+    {
+      "id": "i_tmt",
+      "name": "TMT BAR 12MM",
+      "usualStock": 100
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_kapil_steels",
+      "name": "KAPIL STEELS"
+    },
+    {
+      "id": "c_kapil_traders",
+      "name": "KAPIL STEEL TRADERS"
+    },
+    {
+      "id": "c_sharma",
+      "name": "SHARMA TRADERS"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

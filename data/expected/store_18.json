@@ -1,0 +1,38 @@
+{
+  "store_id": "store_18",
+  "suggestions": [
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {
+        "customerId": "c_rahul"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {
+        "customerId": "c_anil"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 15
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "NEW_ORDER",
+      "settings": {},
+      "needsPick": false
+    },
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "dispatched"
+      },
+      "needsPick": false
+    }
+  ]
+}

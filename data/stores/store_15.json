@@ -1,0 +1,25 @@
+{
+  "store_id": "store_15",
+  "store_name": "Lifeline Pharmacy",
+  "items": [
+    {
+      "id": "i_para",
+      "name": "PARACETAMOL 500",
+      "usualStock": 200
+    },
+    {
+      "id": "i_syrup",
+      "name": "COUGH SYRUP",
+      "usualStock": 100
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_clinic",
+      "name": "CITY CLINIC"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

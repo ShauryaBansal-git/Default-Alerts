@@ -1,0 +1,33 @@
+{
+  "store_id": "store_07",
+  "store_name": "Verma Hardware",
+  "items": [
+    {
+      "id": "i_sariya",
+      "name": "SARIYA 12MM",
+      "usualStock": 100
+    },
+    {
+      "id": "i_paint",
+      "name": "ASIAN PAINT 10L",
+      "usualStock": 20
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_ramesh",
+      "name": "RAMESH KUMAR"
+    },
+    {
+      "id": "c_suresh",
+      "name": "SURESH AGENCY"
+    },
+    {
+      "id": "c_mohan",
+      "name": "MOHAN SINGH"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

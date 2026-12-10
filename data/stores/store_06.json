@@ -1,0 +1,29 @@
+{
+  "store_id": "store_06",
+  "store_name": "Rahul Stationers",
+  "items": [
+    {
+      "id": "i_pen",
+      "name": "BALL PEN BLUE",
+      "usualStock": 200
+    },
+    {
+      "id": "i_note",
+      "name": "NOTEBOOK A4",
+      "usualStock": 120
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_school",
+      "name": "DAV SCHOOL"
+    },
+    {
+      "id": "c_arjun",
+      "name": "ARJUN MOTORS"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

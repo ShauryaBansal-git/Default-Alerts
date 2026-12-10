@@ -1,0 +1,310 @@
+{
+  "store_id": "store_03",
+  "messages": [
+    {
+      "from": "seller",
+      "at": "2025-03-01T20:17:00+05:30",
+      "text": "delivery boy ka number do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-01T21:41:00+05:30",
+      "text": "done"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T21:41:00+05:30",
+      "text": "accha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T12:24:00+05:30",
+      "text": "mujhe tutorial video chahiye"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-03T12:25:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T17:51:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T09:42:00+05:30",
+      "text": "daily morning report bhejna"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T09:12:00+05:30",
+      "text": "verma ji ka payment mila?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T20:35:00+05:30",
+      "text": "app mein photo kaise lagate hain"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T14:52:00+05:30",
+      "text": "mujhe tutorial video chahiye"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-06T14:53:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T21:07:00+05:30",
+      "text": "accha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T21:33:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-08T17:57:00+05:30",
+      "text": "bill mein discount kaise dalu"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-08T21:05:00+05:30",
+      "text": "done"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-09T08:40:00+05:30",
+      "text": "Good morning sir"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-09T15:40:00+05:30",
+      "text": "bill ka format theek kar do"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-09T15:41:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T08:30:00+05:30",
+      "text": "kal chhutti rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T11:21:00+05:30",
+      "text": "wo photo bheji thi dekh lena"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T09:34:00+05:30",
+      "text": "weekly sale report chahiye"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T19:08:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-11T19:09:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T08:13:00+05:30",
+      "text": "hello"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T08:13:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T10:39:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T15:01:00+05:30",
+      "text": "app mein photo kaise lagate hain"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T09:17:00+05:30",
+      "text": "verma hardware ne payment kiya kya"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-15T09:18:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T13:26:00+05:30",
+      "text": "aaj thoda late khulegi dukaan"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T16:08:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-15T16:09:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T17:14:00+05:30",
+      "text": "payment aaya verma ka?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T08:34:00+05:30",
+      "text": "namaste"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T09:48:00+05:30",
+      "text": "price list update karni hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T16:35:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T19:49:00+05:30",
+      "text": "app update karna padega kya"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-16T19:50:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T16:45:00+05:30",
+      "text": "bill mein discount kaise dalu"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T21:00:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T08:18:00+05:30",
+      "text": "Good morning sir"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T21:35:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T20:26:00+05:30",
+      "text": "WhatsApp group bana diya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T21:27:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T21:37:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T09:51:00+05:30",
+      "text": "labels print karne hain"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T10:31:00+05:30",
+      "text": "WhatsApp group bana diya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T08:17:00+05:30",
+      "text": "namaste"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T08:40:00+05:30",
+      "text": "barcode scanner connect nahi ho raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T18:17:00+05:30",
+      "text": "verma ji ka payment mila?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T18:47:00+05:30",
+      "text": "verma ji ne payment kiya kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T15:02:00+05:30",
+      "text": "verma hardware ka payment mila?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T09:49:00+05:30",
+      "text": "verma ji ne payment kiya kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T21:16:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T08:37:00+05:30",
+      "text": "visiting card ka design bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T10:22:00+05:30",
+      "text": "wifi nahi chal raha dukaan ka"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T08:21:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T08:21:00+05:30",
+      "text": "Good morning sir"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T21:43:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T19:40:00+05:30",
+      "text": "mujhe tutorial video chahiye"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-30T19:41:00+05:30",
+      "text": "Theek hai, update kar diya."
+    }
+  ]
+}

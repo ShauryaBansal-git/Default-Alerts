@@ -1,0 +1,30 @@
+{
+  "store_id": "store_26",
+  "store_name": "Twin Sariya Depot",
+  "items": [
+    {
+      "id": "i_8mm",
+      "name": "8MM SARIYA",
+      "usualStock": 100
+    },
+    {
+      "id": "i_10mm",
+      "name": "10MM SARIYA",
+      "usualStock": 80
+    },
+    {
+      "id": "i_cement",
+      "name": "PPC CEMENT",
+      "usualStock": 60
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_ramesh",
+      "name": "RAMESH KUMAR"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

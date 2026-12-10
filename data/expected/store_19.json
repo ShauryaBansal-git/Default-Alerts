@@ -1,0 +1,25 @@
+{
+  "store_id": "store_19",
+  "suggestions": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_oil",
+        "below": 5
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_oil"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

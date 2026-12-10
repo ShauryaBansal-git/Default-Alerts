@@ -1,0 +1,23 @@
+{
+  "store_id": "store_25",
+  "suggestions": [
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {},
+      "needsPick": true
+    },
+    {
+      "kind": "OVERDUE_INVOICES",
+      "settings": {
+        "days": 30,
+        "customerId": "c_kapil_steels"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "NEW_ORDER",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

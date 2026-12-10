@@ -1,0 +1,25 @@
+{
+  "store_id": "store_20",
+  "store_name": "Pooja Fashion",
+  "items": [
+    {
+      "id": "i_shirt",
+      "name": "COTTON SHIRT M",
+      "usualStock": 35
+    },
+    {
+      "id": "i_jeans",
+      "name": "JEANS 32",
+      "usualStock": 20
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_deepak",
+      "name": "DEEPAK PAINTS"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

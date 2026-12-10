@@ -1,0 +1,41 @@
+{
+  "store_id": "store_21",
+  "store_name": "राधे हार्डवेयर",
+  "items": [
+    {
+      "id": "i_sariya",
+      "name": "8MM SARIYA",
+      "aliases": [
+        "सरिया"
+      ],
+      "usualStock": 100
+    },
+    {
+      "id": "i_cement",
+      "name": "PPC CEMENT",
+      "aliases": [
+        "सीमेंट"
+      ],
+      "usualStock": 60
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_sharma",
+      "name": "SHARMA TRADERS",
+      "aliases": [
+        "शर्मा जी"
+      ]
+    },
+    {
+      "id": "c_verma",
+      "name": "VERMA HARDWARE",
+      "aliases": [
+        "वर्मा जी"
+      ]
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

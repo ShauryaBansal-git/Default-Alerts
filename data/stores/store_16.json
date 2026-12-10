@@ -1,0 +1,24 @@
+{
+  "store_id": "store_16",
+  "store_name": "Neha Boutique Wholesale",
+  "items": [
+    {
+      "id": "i_kurta",
+      "name": "COTTON KURTA",
+      "usualStock": 45
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_neha",
+      "name": "NEHA BOUTIQUE"
+    },
+    {
+      "id": "c_pooja",
+      "name": "POOJA STORES"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

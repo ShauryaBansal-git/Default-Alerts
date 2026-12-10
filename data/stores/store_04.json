@@ -1,0 +1,28 @@
+{
+  "store_id": "store_04",
+  "store_name": "Mehta Wholesale",
+  "items": [
+    {
+      "id": "i_rice",
+      "name": "BASMATI RICE 1KG",
+      "usualStock": 60
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_mehta",
+      "name": "MEHTA BROTHERS"
+    },
+    {
+      "id": "c_pooja",
+      "name": "POOJA STORES"
+    },
+    {
+      "id": "c_rahul",
+      "name": "RAHUL MOBILES"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

@@ -1,0 +1,29 @@
+{
+  "store_id": "store_22",
+  "store_name": "Gupta Kirana (typos)",
+  "items": [
+    {
+      "id": "i_atta",
+      "name": "ATTA 5KG",
+      "usualStock": 60
+    },
+    {
+      "id": "i_chini",
+      "name": "CHINI 1KG",
+      "usualStock": 40
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_gupta",
+      "name": "GUPTA TRADERS"
+    },
+    {
+      "id": "c_mehta",
+      "name": "MEHTA BROTHERS"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

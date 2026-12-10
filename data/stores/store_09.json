@@ -1,0 +1,25 @@
+{
+  "store_id": "store_09",
+  "store_name": "Daily Needs Mart",
+  "items": [
+    {
+      "id": "i_milk",
+      "name": "AMUL MILK 1L",
+      "usualStock": 40
+    },
+    {
+      "id": "i_bread",
+      "name": "BREAD",
+      "usualStock": 30
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_neha",
+      "name": "NEHA DEVI"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

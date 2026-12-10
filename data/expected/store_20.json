@@ -1,0 +1,26 @@
+{
+  "store_id": "store_20",
+  "suggestions": [
+    {
+      "kind": "NEW_ORDER",
+      "settings": {
+        "minAmount": 5000
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "delivered"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "cancelled"
+      },
+      "needsPick": false
+    }
+  ]
+}

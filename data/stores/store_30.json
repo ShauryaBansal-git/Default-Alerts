@@ -1,0 +1,51 @@
+{
+  "store_id": "store_30",
+  "store_name": "Mixed State Mart",
+  "items": [
+    {
+      "id": "i_atta",
+      "name": "ATTA 5KG",
+      "usualStock": 50
+    },
+    {
+      "id": "i_chini",
+      "name": "CHINI 1KG",
+      "usualStock": 40
+    },
+    {
+      "id": "i_oil",
+      "name": "FORTUNE OIL 1L",
+      "usualStock": 25
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_verma",
+      "name": "VERMA TRADERS"
+    },
+    {
+      "id": "c_mehta",
+      "name": "MEHTA BROTHERS"
+    }
+  ],
+  "alerts": [
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {}
+    }
+  ],
+  "turnedOff": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_atta"
+      }
+    }
+  ],
+  "declined": [
+    {
+      "kind": "NEW_ORDER",
+      "settings": {}
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "store_id": "store_27",
+  "store_name": "वर्मा ट्रेडर्स",
+  "items": [
+    {
+      "id": "i_sariya",
+      "name": "8MM SARIYA",
+      "aliases": [
+        "सरिया"
+      ],
+      "usualStock": 100
+    },
+    {
+      "id": "i_cement",
+      "name": "PPC CEMENT",
+      "aliases": [
+        "सीमेंट"
+      ],
+      "usualStock": 60
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_sharma",
+      "name": "SHARMA TRADERS",
+      "aliases": [
+        "शर्मा जी"
+      ]
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_sariya"
+      }
+    }
+  ],
+  "declined": []
+}

@@ -1,0 +1,440 @@
+{
+  "store_id": "store_22",
+  "messages": [
+    {
+      "from": "seller",
+      "at": "2025-03-01T10:07:00+05:30",
+      "text": "kal subah jaldi aana hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-01T13:15:00+05:30",
+      "text": "guptaa ka peyment mila?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-01T13:16:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T13:55:00+05:30",
+      "text": "atta ketna maal bacha hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-02T18:53:00+05:30",
+      "text": "bhai atta ka stck batao"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-02T18:54:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T08:54:00+05:30",
+      "text": "kal dukaan band rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T10:59:00+05:30",
+      "text": "bill mein discount kaise dalu"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T17:55:00+05:30",
+      "text": "Atta ketna bchaa hai?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-03T17:56:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-03T18:09:00+05:30",
+      "text": "atta kitnaa maal bacha hai aaj"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T10:15:00+05:30",
+      "text": "mera password reset karo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T11:06:00+05:30",
+      "text": "shop ka timing change karna hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-04T21:30:00+05:30",
+      "text": "accha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T08:08:00+05:30",
+      "text": "good morning"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T08:59:00+05:30",
+      "text": "app mein photo kaise lagate hain"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-05T15:39:00+05:30",
+      "text": "kaun kaun ka 15 din se udhar baki hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T12:47:00+05:30",
+      "text": "kal subah jaldi aana hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T14:11:00+05:30",
+      "text": "guptaa ka paisa aa gaya?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-06T18:30:00+05:30",
+      "text": "aaj ka hisab bhej do"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T08:49:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T12:00:00+05:30",
+      "text": "kaun kaun ka 15 din se udhar baki hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T14:40:00+05:30",
+      "text": "overdue invoises kitne hain 15 din se"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-10T17:44:00+05:30",
+      "text": "is mahine ki total sale batao"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-11T08:17:00+05:30",
+      "text": "atta ketna bchaa hai?"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-12T15:15:00+05:30",
+      "text": "atta ketna bacha hai?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-12T15:16:00+05:30",
+      "text": "Noted! Main dhyan rakhunga."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T08:26:00+05:30",
+      "text": "ram ram"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-13T16:32:00+05:30",
+      "text": "mujhe tutorial video chahiye"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-13T16:33:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T08:47:00+05:30",
+      "text": "bhai ek kaam tha"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-14T08:48:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T09:45:00+05:30",
+      "text": "bill ka format theek kar do"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-14T09:46:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T11:53:00+05:30",
+      "text": "atta stock check karo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T14:11:00+05:30",
+      "text": "kal chhutti rahegi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-14T21:30:00+05:30",
+      "text": "accha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T08:05:00+05:30",
+      "text": "bhai ek kaam tha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T08:45:00+05:30",
+      "text": "bill mein discount kaise dalu"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-15T10:18:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-15T10:19:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-16T20:53:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T09:08:00+05:30",
+      "text": "gupta ji ka paymant mila?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-17T09:09:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T09:54:00+05:30",
+      "text": "guptaa ka paymnt ayaa kya?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-17T09:55:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-17T10:13:00+05:30",
+      "text": "kal subah jaldi aana hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-17T10:14:00+05:30",
+      "text": "Zaroor, ek minute."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T08:36:00+05:30",
+      "text": "Hi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-18T20:43:00+05:30",
+      "text": "invoice 4521 ki copy bhejo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T08:32:00+05:30",
+      "text": "Hi"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T08:49:00+05:30",
+      "text": "namaste"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-19T15:45:00+05:30",
+      "text": "aaj bahut bheed thi dukaan mein"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-20T12:09:00+05:30",
+      "text": "mera number badal gaya hai naya save kar lo"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-21T09:06:00+05:30",
+      "text": "customer ne feedback diya achha tha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-22T20:20:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T09:57:00+05:30",
+      "text": "gupta ne pymnt kiya kya"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T13:28:00+05:30",
+      "text": "Kaun kaun ka 15 din se uddhar baki hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-23T13:29:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-23T17:57:00+05:30",
+      "text": "kaun kaun ka 15 din se uddhar baki hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-23T17:58:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T15:50:00+05:30",
+      "text": "overdue invoises kitne hain 15 din se"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T17:51:00+05:30",
+      "text": "printer nahi chal raha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T20:18:00+05:30",
+      "text": "mausam kharab hai aaj"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-24T20:19:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-24T21:02:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T08:23:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T16:00:00+05:30",
+      "text": "festival ki taiyari chal rahi hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-25T16:01:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-25T16:55:00+05:30",
+      "text": "aaj bahut bheed thi dukaan mein"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T15:51:00+05:30",
+      "text": "mere phone ka storage full hai"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-26T15:52:00+05:30",
+      "text": "Ji, abhi check karke batata hoon."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T16:54:00+05:30",
+      "text": "15 din se zyada pendin invoises dikhao"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-26T16:55:00+05:30",
+      "text": "Theek hai, update kar diya."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-26T21:21:00+05:30",
+      "text": "thanks"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T21:33:00+05:30",
+      "text": "accha"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-27T21:47:00+05:30",
+      "text": "thik hai"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T08:22:00+05:30",
+      "text": "good evening"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T16:04:00+05:30",
+      "text": "pymnt aaya gupta ka?"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-28T16:05:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-28T21:13:00+05:30",
+      "text": "haan ji"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T13:54:00+05:30",
+      "text": "bhai atta ka stock batao"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T16:27:00+05:30",
+      "text": "bhai atta ka stock batao"
+    },
+    {
+      "from": "mea",
+      "at": "2025-03-29T16:28:00+05:30",
+      "text": "Aapka sawal note kar liya gaya hai."
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T21:23:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-29T21:34:00+05:30",
+      "text": "ok"
+    },
+    {
+      "from": "seller",
+      "at": "2025-03-30T21:33:00+05:30",
+      "text": "done"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "store_id": "store_14",
+  "store_name": "Kiran Kirana",
+  "items": [
+    {
+      "id": "i_salt",
+      "name": "TATA SALT",
+      "usualStock": 40
+    },
+    {
+      "id": "i_sugar",
+      "name": "SUGAR 1KG",
+      "usualStock": 50
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_verma",
+      "name": "VERMA TRADERS"
+    },
+    {
+      "id": "c_mehta",
+      "name": "MEHTA BROTHERS"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

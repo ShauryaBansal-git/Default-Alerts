@@ -1,0 +1,12 @@
+{
+  "store_id": "store_02",
+  "suggestions": [
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_cement"
+      },
+      "needsPick": false
+    }
+  ]
+}

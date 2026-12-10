@@ -1,0 +1,29 @@
+{
+  "store_id": "store_02",
+  "store_name": "Singh Building Material",
+  "items": [
+    {
+      "id": "i_cement",
+      "name": "PPC CEMENT",
+      "usualStock": 80
+    },
+    {
+      "id": "i_wire",
+      "name": "BINDING WIRE",
+      "usualStock": 30
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_ramesh",
+      "name": "RAMESH KUMAR"
+    },
+    {
+      "id": "c_anil",
+      "name": "ANIL ENTERPRISES"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

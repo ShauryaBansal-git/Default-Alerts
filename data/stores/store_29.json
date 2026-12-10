@@ -1,0 +1,33 @@
+{
+  "store_id": "store_29",
+  "store_name": "Sharma Dairy Distributors",
+  "items": [
+    {
+      "id": "i_butter100",
+      "name": "AMUL BUTTER 100G",
+      "usualStock": 80
+    },
+    {
+      "id": "i_butter500",
+      "name": "AMUL BUTTER 500G",
+      "usualStock": 60
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_sh_agency",
+      "name": "SHARMA AGENCY"
+    },
+    {
+      "id": "c_sh_agencies",
+      "name": "SHARMA AGENCIES"
+    },
+    {
+      "id": "c_verma",
+      "name": "VERMA STORE"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

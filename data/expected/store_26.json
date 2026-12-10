@@ -1,0 +1,22 @@
+{
+  "store_id": "store_26",
+  "suggestions": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {},
+      "needsPick": true
+    },
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_8mm"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

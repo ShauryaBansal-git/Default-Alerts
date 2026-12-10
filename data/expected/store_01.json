@@ -1,0 +1,13 @@
+{
+  "store_id": "store_01",
+  "suggestions": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_atta",
+        "below": 10
+      },
+      "needsPick": false
+    }
+  ]
+}

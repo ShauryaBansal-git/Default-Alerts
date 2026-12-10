@@ -1,0 +1,46 @@
+{
+  "store_id": "store_24",
+  "store_name": "Turned-off Kirana",
+  "items": [
+    {
+      "id": "i_atta",
+      "name": "ATTA 5KG",
+      "usualStock": 50
+    },
+    {
+      "id": "i_chini",
+      "name": "CHINI 1KG",
+      "usualStock": 40
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_verma",
+      "name": "VERMA TRADERS"
+    }
+  ],
+  "alerts": [
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "delivered"
+      }
+    }
+  ],
+  "turnedOff": [
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_atta"
+      }
+    }
+  ],
+  "declined": [
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_chini"
+      }
+    }
+  ]
+}

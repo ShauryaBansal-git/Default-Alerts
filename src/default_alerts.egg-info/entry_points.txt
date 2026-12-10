@@ -1,0 +1,2 @@
+[console_scripts]
+default-alerts = default_alerts.pipeline:main

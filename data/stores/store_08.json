@@ -1,0 +1,29 @@
+{
+  "store_id": "store_08",
+  "store_name": "Kapoor Cement Depot",
+  "items": [
+    {
+      "id": "i_cement",
+      "name": "OPC CEMENT",
+      "usualStock": 80
+    },
+    {
+      "id": "i_brick",
+      "name": "RED BRICK",
+      "usualStock": 500
+    }
+  ],
+  "customers": [
+    {
+      "id": "c_anil",
+      "name": "ANIL ENTERPRISES"
+    },
+    {
+      "id": "c_vikram",
+      "name": "VIKRAM SINGH"
+    }
+  ],
+  "alerts": [],
+  "turnedOff": [],
+  "declined": []
+}

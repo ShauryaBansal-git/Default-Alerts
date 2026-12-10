@@ -1,0 +1,39 @@
+{
+  "store_id": "store_23",
+  "suggestions": [
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {
+        "customerId": "c_sharma"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "LOW_STOCK",
+      "settings": {
+        "itemId": "i_8mm",
+        "below": 20
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_cement"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "NEW_ORDER",
+      "settings": {},
+      "needsPick": false
+    },
+    {
+      "kind": "ORDER_STATUS_CHANGE",
+      "settings": {
+        "status": "delivered"
+      },
+      "needsPick": false
+    }
+  ]
+}
