@@ -84,6 +84,8 @@ Python ≥ 3.11. Without `OPENAI_API_KEY` (or with `use_llm=False`) the pipeline
   "channel": "IN_APP", "needsPick": false, "pickOptions": {}, "score": 0.81,
   "reason": "...", "evidence": ["Kapil steels ka 30 din se pending hai"], "distinctDays": 4 }
 ```
+
+
 ## Limitations
 
 * The 30-store dataset is synthetic and was written alongside the rules and the classifier's
