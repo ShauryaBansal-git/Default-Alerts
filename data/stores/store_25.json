@@ -5,21 +5,28 @@
     {
       "id": "i_tmt",
       "name": "TMT BAR 12MM",
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        25001,
+        25002
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_kapil_steels",
-      "name": "KAPIL STEELS"
+      "name": "KAPIL STEELS",
+      "shopId": 2501
     },
     {
       "id": "c_kapil_traders",
-      "name": "KAPIL STEEL TRADERS"
+      "name": "KAPIL STEEL TRADERS",
+      "shopId": 2502
     },
     {
       "id": "c_sharma",
-      "name": "SHARMA TRADERS"
+      "name": "SHARMA TRADERS",
+      "shopId": 2503
     }
   ],
   "alerts": [],

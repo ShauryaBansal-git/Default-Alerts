@@ -8,7 +8,11 @@
       "aliases": [
         "सरिया"
       ],
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        27001,
+        27002
+      ]
     },
     {
       "id": "i_cement",
@@ -16,7 +20,10 @@
       "aliases": [
         "सीमेंट"
       ],
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        27011
+      ]
     }
   ],
   "customers": [
@@ -25,7 +32,8 @@
       "name": "SHARMA TRADERS",
       "aliases": [
         "शर्मा जी"
-      ]
+      ],
+      "shopId": 2701
     }
   ],
   "alerts": [],

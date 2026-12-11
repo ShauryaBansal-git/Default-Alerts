@@ -5,22 +5,31 @@
     {
       "id": "i_cement",
       "name": "PPC CEMENT",
-      "usualStock": 80
+      "usualStock": 80,
+      "skuIds": [
+        2001,
+        2002
+      ]
     },
     {
       "id": "i_wire",
       "name": "BINDING WIRE",
-      "usualStock": 30
+      "usualStock": 30,
+      "skuIds": [
+        2011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_ramesh",
-      "name": "RAMESH KUMAR"
+      "name": "RAMESH KUMAR",
+      "shopId": 201
     },
     {
       "id": "c_anil",
-      "name": "ANIL ENTERPRISES"
+      "name": "ANIL ENTERPRISES",
+      "shopId": 202
     }
   ],
   "alerts": [],

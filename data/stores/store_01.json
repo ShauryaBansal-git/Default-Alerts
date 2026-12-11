@@ -5,27 +5,39 @@
     {
       "id": "i_atta",
       "name": "ATTA 5KG",
-      "usualStock": 50
+      "usualStock": 50,
+      "skuIds": [
+        1001,
+        1002
+      ]
     },
     {
       "id": "i_chini",
       "name": "CHINI 1KG",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        1011
+      ]
     },
     {
       "id": "i_salt",
       "name": "TATA SALT",
-      "usualStock": 30
+      "usualStock": 30,
+      "skuIds": [
+        1021
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_verma",
-      "name": "VERMA TRADERS"
+      "name": "VERMA TRADERS",
+      "shopId": 101
     },
     {
       "id": "c_mehta",
-      "name": "MEHTA BROTHERS"
+      "name": "MEHTA BROTHERS",
+      "shopId": 102
     }
   ],
   "alerts": [],

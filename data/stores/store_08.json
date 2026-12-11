@@ -5,22 +5,31 @@
     {
       "id": "i_cement",
       "name": "OPC CEMENT",
-      "usualStock": 80
+      "usualStock": 80,
+      "skuIds": [
+        8001,
+        8002
+      ]
     },
     {
       "id": "i_brick",
       "name": "RED BRICK",
-      "usualStock": 500
+      "usualStock": 500,
+      "skuIds": [
+        8011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_anil",
-      "name": "ANIL ENTERPRISES"
+      "name": "ANIL ENTERPRISES",
+      "shopId": 801
     },
     {
       "id": "c_vikram",
-      "name": "VIKRAM SINGH"
+      "name": "VIKRAM SINGH",
+      "shopId": 802
     }
   ],
   "alerts": [],

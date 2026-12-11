@@ -5,13 +5,18 @@
     {
       "id": "i_tea",
       "name": "TATA TEA 500G",
-      "usualStock": 30
+      "usualStock": 30,
+      "skuIds": [
+        12001,
+        12002
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_arjun",
-      "name": "ARJUN MOTORS"
+      "name": "ARJUN MOTORS",
+      "shopId": 1201
     }
   ],
   "alerts": [],

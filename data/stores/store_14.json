@@ -5,22 +5,31 @@
     {
       "id": "i_salt",
       "name": "TATA SALT",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        14001,
+        14002
+      ]
     },
     {
       "id": "i_sugar",
       "name": "SUGAR 1KG",
-      "usualStock": 50
+      "usualStock": 50,
+      "skuIds": [
+        14011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_verma",
-      "name": "VERMA TRADERS"
+      "name": "VERMA TRADERS",
+      "shopId": 1401
     },
     {
       "id": "c_mehta",
-      "name": "MEHTA BROTHERS"
+      "name": "MEHTA BROTHERS",
+      "shopId": 1402
     }
   ],
   "alerts": [],

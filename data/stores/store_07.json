@@ -5,26 +5,36 @@
     {
       "id": "i_sariya",
       "name": "SARIYA 12MM",
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        7001,
+        7002
+      ]
     },
     {
       "id": "i_paint",
       "name": "ASIAN PAINT 10L",
-      "usualStock": 20
+      "usualStock": 20,
+      "skuIds": [
+        7011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_ramesh",
-      "name": "RAMESH KUMAR"
+      "name": "RAMESH KUMAR",
+      "shopId": 701
     },
     {
       "id": "c_suresh",
-      "name": "SURESH AGENCY"
+      "name": "SURESH AGENCY",
+      "shopId": 702
     },
     {
       "id": "c_mohan",
-      "name": "MOHAN SINGH"
+      "name": "MOHAN SINGH",
+      "shopId": 703
     }
   ],
   "alerts": [],

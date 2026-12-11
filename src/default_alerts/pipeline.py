@@ -1,3 +1,10 @@
+"""End-to-end orchestrator and CLI.
+
+Stage 1 preprocess -> Stage 2 filter/cluster/gate -> Stage 3 extract -> suppress ->
+Stage 4a selective LLM refine -> Stage 4b rank. Suggestions are proposals only; nothing is
+ever enabled automatically.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -162,7 +169,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--submit", action="store_true",
                         help="with --store: build alert-creation requests (dry run, nothing is sent)")
     parser.add_argument("--send", action="store_true",
-                        help="with --submit: really POST to ALERTS_API_URL (assumed API contract)")
+                        help="with --submit: really POST to ALERTS_API_URL (creates LIVE alerts)")
+    parser.add_argument("--approve", help="with --send: comma-separated suggestion indexes the "
+                                          "seller approved, e.g. 0,2")
     parser.add_argument("--min-days", type=int, help="distinct-day gate for --discover (default: catalog)")
     parser.add_argument("--json", action="store_true", help="JSON output for --discover")
     parser.add_argument("--data-dir", help="directory with stores/, chats/, expected/")
@@ -194,13 +203,20 @@ def main(argv: list[str] | None = None) -> int:
         if args.submit:
             from .backend import HttpAlertClient, submit_suggestions
 
+            approved = {int(x) for x in args.approve.split(",") if x.strip()} if args.approve else set()
+            if args.send and not approved:
+                print("error: --send creates live alerts; list the seller-approved suggestion "
+                      "indexes with --approve 0,1", file=sys.stderr)
+                return 2
             try:
                 client = HttpAlertClient() if args.send else None
             except ValueError as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 return 2
-            report = submit_suggestions(result, load_alert_catalog(), client)
-            mode = "SENT" if args.send else "DRY RUN (nothing sent)"
+            report = submit_suggestions(result, load_alert_catalog(),
+                                        load_store_context(args.store, args.data_dir), client,
+                                        approved=approved)
+            mode = "SENT (live alerts created)" if args.send else "DRY RUN (nothing sent)"
             print(f"# {mode}: {len(report.requests)} request(s), {len(report.skipped)} skipped",
                   file=sys.stderr)
             print(json.dumps(report.model_dump(mode="json"), ensure_ascii=False, indent=2))

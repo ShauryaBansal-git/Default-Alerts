@@ -1,3 +1,9 @@
+"""Swappable I/O layer.
+
+Everything that reads catalog / store / chat data lives here. To use live MEA
+data sources later, reimplement these functions; callers don't change.
+"""
+
 from __future__ import annotations
 
 import json

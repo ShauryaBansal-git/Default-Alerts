@@ -93,14 +93,19 @@ class StoreItem(BaseModel):
     name: str
     aliases: list[str] = Field(default_factory=list)
     usual_stock: float | None = Field(default=None, alias="usualStock")
+    sku_ids: list[int] = Field(default_factory=list, alias="skuIds",
+                               description="Backend SKU ids (one per pack) used when creating alerts.")
 
 
 class StoreCustomer(BaseModel):
-    """A customer / party of the store."""
+    """A customer / party of the store (``shopId`` is the backend's numeric customer id)."""
+
+    model_config = ConfigDict(populate_by_name=True)
 
     id: str
     name: str
     aliases: list[str] = Field(default_factory=list)
+    shop_id: int | None = Field(default=None, alias="shopId")
 
 
 class ExistingAlert(BaseModel):

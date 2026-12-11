@@ -5,17 +5,23 @@
     {
       "id": "i_kurta",
       "name": "COTTON KURTA",
-      "usualStock": 45
+      "usualStock": 45,
+      "skuIds": [
+        16001,
+        16002
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_neha",
-      "name": "NEHA BOUTIQUE"
+      "name": "NEHA BOUTIQUE",
+      "shopId": 1601
     },
     {
       "id": "c_pooja",
-      "name": "POOJA STORES"
+      "name": "POOJA STORES",
+      "shopId": 1602
     }
   ],
   "alerts": [],

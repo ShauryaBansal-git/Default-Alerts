@@ -5,18 +5,26 @@
     {
       "id": "i_atta",
       "name": "ATTA 5KG",
-      "usualStock": 50
+      "usualStock": 50,
+      "skuIds": [
+        24001,
+        24002
+      ]
     },
     {
       "id": "i_chini",
       "name": "CHINI 1KG",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        24011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_verma",
-      "name": "VERMA TRADERS"
+      "name": "VERMA TRADERS",
+      "shopId": 2401
     }
   ],
   "alerts": [

@@ -5,21 +5,28 @@
     {
       "id": "i_rice",
       "name": "BASMATI RICE 1KG",
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        4001,
+        4002
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_mehta",
-      "name": "MEHTA BROTHERS"
+      "name": "MEHTA BROTHERS",
+      "shopId": 401
     },
     {
       "id": "c_pooja",
-      "name": "POOJA STORES"
+      "name": "POOJA STORES",
+      "shopId": 402
     },
     {
       "id": "c_rahul",
-      "name": "RAHUL MOBILES"
+      "name": "RAHUL MOBILES",
+      "shopId": 403
     }
   ],
   "alerts": [],

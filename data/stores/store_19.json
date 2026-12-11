@@ -5,18 +5,26 @@
     {
       "id": "i_oil",
       "name": "FORTUNE OIL 1L",
-      "usualStock": 25
+      "usualStock": 25,
+      "skuIds": [
+        19001,
+        19002
+      ]
     },
     {
       "id": "i_dal",
       "name": "TOOR DAL 1KG",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        19011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_meena",
-      "name": "MEENA TEXTILES"
+      "name": "MEENA TEXTILES",
+      "shopId": 1901
     }
   ],
   "alerts": [],

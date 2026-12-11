@@ -5,18 +5,26 @@
     {
       "id": "i_para",
       "name": "PARACETAMOL 500",
-      "usualStock": 200
+      "usualStock": 200,
+      "skuIds": [
+        11001,
+        11002
+      ]
     },
     {
       "id": "i_syrup",
       "name": "COUGH SYRUP",
-      "usualStock": 50
+      "usualStock": 50,
+      "skuIds": [
+        11011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_rahul",
-      "name": "RAHUL MOBILES"
+      "name": "RAHUL MOBILES",
+      "shopId": 1101
     }
   ],
   "alerts": [

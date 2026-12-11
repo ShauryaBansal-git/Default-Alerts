@@ -5,26 +5,36 @@
     {
       "id": "i_butter100",
       "name": "AMUL BUTTER 100G",
-      "usualStock": 80
+      "usualStock": 80,
+      "skuIds": [
+        29001,
+        29002
+      ]
     },
     {
       "id": "i_butter500",
       "name": "AMUL BUTTER 500G",
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        29011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_sh_agency",
-      "name": "SHARMA AGENCY"
+      "name": "SHARMA AGENCY",
+      "shopId": 2901
     },
     {
       "id": "c_sh_agencies",
-      "name": "SHARMA AGENCIES"
+      "name": "SHARMA AGENCIES",
+      "shopId": 2902
     },
     {
       "id": "c_verma",
-      "name": "VERMA STORE"
+      "name": "VERMA STORE",
+      "shopId": 2903
     }
   ],
   "alerts": [],

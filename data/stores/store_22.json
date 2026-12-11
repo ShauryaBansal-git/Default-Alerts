@@ -5,22 +5,31 @@
     {
       "id": "i_atta",
       "name": "ATTA 5KG",
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        22001,
+        22002
+      ]
     },
     {
       "id": "i_chini",
       "name": "CHINI 1KG",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        22011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_gupta",
-      "name": "GUPTA TRADERS"
+      "name": "GUPTA TRADERS",
+      "shopId": 2201
     },
     {
       "id": "c_mehta",
-      "name": "MEHTA BROTHERS"
+      "name": "MEHTA BROTHERS",
+      "shopId": 2202
     }
   ],
   "alerts": [],

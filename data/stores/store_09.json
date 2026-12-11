@@ -5,18 +5,26 @@
     {
       "id": "i_milk",
       "name": "AMUL MILK 1L",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        9001,
+        9002
+      ]
     },
     {
       "id": "i_bread",
       "name": "BREAD",
-      "usualStock": 30
+      "usualStock": 30,
+      "skuIds": [
+        9011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_neha",
-      "name": "NEHA DEVI"
+      "name": "NEHA DEVI",
+      "shopId": 901
     }
   ],
   "alerts": [],

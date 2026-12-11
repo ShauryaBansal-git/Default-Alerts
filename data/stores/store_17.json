@@ -5,23 +5,34 @@
     {
       "id": "i_charger",
       "name": "TYPE-C CHARGER",
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        17001,
+        17002
+      ]
     },
     {
       "id": "i_cover",
       "name": "PHONE COVER",
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        17011
+      ]
     },
     {
       "id": "i_earbuds",
       "name": "EARBUDS",
-      "usualStock": 50
+      "usualStock": 50,
+      "skuIds": [
+        17021
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_sunil",
-      "name": "SUNIL TELECOM"
+      "name": "SUNIL TELECOM",
+      "shopId": 1701
     }
   ],
   "alerts": [],

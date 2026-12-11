@@ -4,22 +4,31 @@
   "items": [
     {
       "id": "i_8mm",
-      "name": "8MM SARIYA"
+      "name": "8MM SARIYA",
+      "skuIds": [
+        13001,
+        13002
+      ]
     },
     {
       "id": "i_binding",
       "name": "BINDING WIRE",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        13011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_ramesh",
-      "name": "RAMESH KUMAR"
+      "name": "RAMESH KUMAR",
+      "shopId": 1301
     },
     {
       "id": "c_anil",
-      "name": "ANIL ENTERPRISES"
+      "name": "ANIL ENTERPRISES",
+      "shopId": 1302
     }
   ],
   "alerts": [],

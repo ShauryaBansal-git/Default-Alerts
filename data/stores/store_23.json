@@ -5,22 +5,31 @@
     {
       "id": "i_8mm",
       "name": "8MM SARIYA",
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        23001,
+        23002
+      ]
     },
     {
       "id": "i_cement",
       "name": "PPC CEMENT",
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        23011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_sharma",
-      "name": "SHARMA TRADERS"
+      "name": "SHARMA TRADERS",
+      "shopId": 2301
     },
     {
       "id": "c_verma",
-      "name": "VERMA HARDWARE"
+      "name": "VERMA HARDWARE",
+      "shopId": 2302
     }
   ],
   "alerts": [],

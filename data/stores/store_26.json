@@ -5,23 +5,34 @@
     {
       "id": "i_8mm",
       "name": "8MM SARIYA",
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        26001,
+        26002
+      ]
     },
     {
       "id": "i_10mm",
       "name": "10MM SARIYA",
-      "usualStock": 80
+      "usualStock": 80,
+      "skuIds": [
+        26011
+      ]
     },
     {
       "id": "i_cement",
       "name": "PPC CEMENT",
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        26021
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_ramesh",
-      "name": "RAMESH KUMAR"
+      "name": "RAMESH KUMAR",
+      "shopId": 2601
     }
   ],
   "alerts": [],

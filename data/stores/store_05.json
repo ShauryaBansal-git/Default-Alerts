@@ -5,17 +5,23 @@
     {
       "id": "i_sandal",
       "name": "LEATHER SANDAL",
-      "usualStock": 25
+      "usualStock": 25,
+      "skuIds": [
+        5001,
+        5002
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_deepak",
-      "name": "DEEPAK PAINTS"
+      "name": "DEEPAK PAINTS",
+      "shopId": 501
     },
     {
       "id": "c_meena",
-      "name": "MEENA TEXTILES"
+      "name": "MEENA TEXTILES",
+      "shopId": 502
     }
   ],
   "alerts": [],

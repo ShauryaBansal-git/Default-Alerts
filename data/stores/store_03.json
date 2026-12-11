@@ -5,26 +5,36 @@
     {
       "id": "i_bulb",
       "name": "LED BULB 9W",
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        3001,
+        3002
+      ]
     },
     {
       "id": "i_fan",
       "name": "CEILING FAN",
-      "usualStock": 15
+      "usualStock": 15,
+      "skuIds": [
+        3011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_verma",
-      "name": "VERMA HARDWARE"
+      "name": "VERMA HARDWARE",
+      "shopId": 301
     },
     {
       "id": "c_gupta",
-      "name": "GUPTA SONS"
+      "name": "GUPTA SONS",
+      "shopId": 302
     },
     {
       "id": "c_mehta",
-      "name": "MEHTA BROTHERS"
+      "name": "MEHTA BROTHERS",
+      "shopId": 303
     }
   ],
   "alerts": [],

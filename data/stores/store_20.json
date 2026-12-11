@@ -5,18 +5,26 @@
     {
       "id": "i_shirt",
       "name": "COTTON SHIRT M",
-      "usualStock": 35
+      "usualStock": 35,
+      "skuIds": [
+        20001,
+        20002
+      ]
     },
     {
       "id": "i_jeans",
       "name": "JEANS 32",
-      "usualStock": 20
+      "usualStock": 20,
+      "skuIds": [
+        20011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_deepak",
-      "name": "DEEPAK PAINTS"
+      "name": "DEEPAK PAINTS",
+      "shopId": 2001
     }
   ],
   "alerts": [],

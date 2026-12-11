@@ -5,27 +5,39 @@
     {
       "id": "i_atta",
       "name": "ATTA 5KG",
-      "usualStock": 50
+      "usualStock": 50,
+      "skuIds": [
+        30001,
+        30002
+      ]
     },
     {
       "id": "i_chini",
       "name": "CHINI 1KG",
-      "usualStock": 40
+      "usualStock": 40,
+      "skuIds": [
+        30011
+      ]
     },
     {
       "id": "i_oil",
       "name": "FORTUNE OIL 1L",
-      "usualStock": 25
+      "usualStock": 25,
+      "skuIds": [
+        30021
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_verma",
-      "name": "VERMA TRADERS"
+      "name": "VERMA TRADERS",
+      "shopId": 3001
     },
     {
       "id": "c_mehta",
-      "name": "MEHTA BROTHERS"
+      "name": "MEHTA BROTHERS",
+      "shopId": 3002
     }
   ],
   "alerts": [

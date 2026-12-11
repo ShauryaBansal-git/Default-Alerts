@@ -5,21 +5,28 @@
     {
       "id": "i_flour",
       "name": "MAIDA 50KG",
-      "usualStock": 30
+      "usualStock": 30,
+      "skuIds": [
+        18001,
+        18002
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_rahul",
-      "name": "RAHUL MOBILES"
+      "name": "RAHUL MOBILES",
+      "shopId": 1801
     },
     {
       "id": "c_anil",
-      "name": "ANIL ENTERPRISES"
+      "name": "ANIL ENTERPRISES",
+      "shopId": 1802
     },
     {
       "id": "c_vikram",
-      "name": "VIKRAM SINGH"
+      "name": "VIKRAM SINGH",
+      "shopId": 1803
     }
   ],
   "alerts": [],

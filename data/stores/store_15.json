@@ -5,18 +5,26 @@
     {
       "id": "i_para",
       "name": "PARACETAMOL 500",
-      "usualStock": 200
+      "usualStock": 200,
+      "skuIds": [
+        15001,
+        15002
+      ]
     },
     {
       "id": "i_syrup",
       "name": "COUGH SYRUP",
-      "usualStock": 100
+      "usualStock": 100,
+      "skuIds": [
+        15011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_clinic",
-      "name": "CITY CLINIC"
+      "name": "CITY CLINIC",
+      "shopId": 1501
     }
   ],
   "alerts": [],

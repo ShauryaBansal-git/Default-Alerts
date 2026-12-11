@@ -5,22 +5,31 @@
     {
       "id": "i_pen",
       "name": "BALL PEN BLUE",
-      "usualStock": 200
+      "usualStock": 200,
+      "skuIds": [
+        6001,
+        6002
+      ]
     },
     {
       "id": "i_note",
       "name": "NOTEBOOK A4",
-      "usualStock": 120
+      "usualStock": 120,
+      "skuIds": [
+        6011
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_school",
-      "name": "DAV SCHOOL"
+      "name": "DAV SCHOOL",
+      "shopId": 601
     },
     {
       "id": "c_arjun",
-      "name": "ARJUN MOTORS"
+      "name": "ARJUN MOTORS",
+      "shopId": 602
     }
   ],
   "alerts": [],

@@ -36,6 +36,7 @@ from default_alerts.schemas import (
     EvidenceRef,
     StoreChatHistory,
     StoreContext,
+    Suggestion,
     SuggestionResult,
 )
 
@@ -535,48 +536,89 @@ def test_finalize_failure_fallback_and_no_themes(catalog) -> None:
     assert none == [] and fake.calls == 0 and usage0.sent_tokens == 0
 
 
-# =========================================================================== backend adapter (assumed API)
+# =========================================================================== backend adapter (real contract)
 
 
-def test_build_request_shape_and_never_enabled(results, catalog) -> None:
-    from default_alerts.backend import AlertRequest, build_request
+def _body(sid: str, kind: AlertKind, results, catalog, nth: int = 0, picks=None) -> dict:
+    from default_alerts.backend import build_request
 
-    sug = next(s for s in results["store_25"].suggestions if s.kind == AlertKind.OVERDUE_INVOICES)
-    body = build_request("store_25", sug, catalog).body()
-    assert body["storeId"] == "store_25" and body["kind"] == "OVERDUE_INVOICES"
-    assert body["settings"] == {"days": 30, "customerId": "c_kapil_steels"}
-    assert (body["channel"], body["enabled"], body["status"]) == ("IN_APP", False, "SUGGESTED")
-    assert body["metadata"]["source"] == "default-alerts" and body["metadata"]["distinctDays"] == 4
-    with pytest.raises(ValidationError):
-        AlertRequest(storeId="s", kind="NEW_ORDER", enabled=True,
-                     metadata={"score": 0.5, "reason": "r", "distinctDays": 3})
+    sug = [s for s in results[sid].suggestions if s.kind == kind][nth]
+    return build_request(load_store_context(sid), sug, catalog, picks).body()
+
+
+def test_body_matches_backend_contract(results, catalog) -> None:
+    body = _body("store_25", AlertKind.OVERDUE_INVOICES, results, catalog)
+    assert list(body) == ["title", "instructionSummary", "trigger", "watch", "mode", "plan", "instruction", "delivery"]
+    assert body["trigger"] == {"kind": "WATCH", "timezone": "Asia/Kolkata", "activeHours": None}
+    assert body["watch"] == {"source": "INVOICE_OVERDUE", "filters": {"shopIds": [2501], "minDaysOverdue": 30}}
+    assert (body["mode"], body["plan"]) == ("DIRECT", None)
+    assert body["instruction"]["version"] == 1 and body["instruction"]["period"] == "NONE"
+    assert body["instruction"]["sourceRequest"] in {m.text for m in load_store_chats("store_25").messages}
+    assert body["delivery"] == {"channels": ["APP"]}
+    assert len(body["title"]) <= 60 and len(body["instructionSummary"]) <= 200
+    assert not {"isActive", "enabled", "status"} & set(body) and not any(k.startswith("_") for k in body)
+
+
+def test_kind_to_watch_source_mapping(results, catalog) -> None:
+    low = _body("store_01", AlertKind.LOW_STOCK, results, catalog)["watch"]
+    assert low == {"source": "STOCK_BELOW", "filters": {"skuIds": [1001, 1002], "threshold": 10}}
+    out = _body("store_02", AlertKind.OUT_OF_STOCK, results, catalog)["watch"]
+    assert out["source"] == "STOCK_BELOW" and out["filters"]["threshold"] == 0 and out["filters"]["skuIds"]
+    pay = _body("store_03", AlertKind.PAYMENT_RECEIVED, results, catalog)["watch"]
+    assert pay == {"source": "PAYMENT_RECEIVED", "filters": {"shopIds": [301]}}
+    assert _body("store_05", AlertKind.NEW_ORDER, results, catalog)["watch"] == {"source": "ORDER_PLACED", "filters": {}}
+    assert _body("store_15", AlertKind.PAYMENT_RECEIVED, results, catalog)["watch"]["filters"] == {"minAmount": 10000}
+    deliv = _body("store_06", AlertKind.ORDER_STATUS_CHANGE, results, catalog)["watch"]
+    assert deliv == {"source": "ORDER_STATUS_CHANGED",
+                     "filters": {"toStatuses": ["ORDER_DELIVERED", "ORDER_COMPLETED"]}}
+    canc = _body("store_30", AlertKind.ORDER_STATUS_CHANGE, results, catalog)["watch"]["filters"]["toStatuses"]
+    assert canc == ["ORDER_REJECTED_BY_SELLER", "ORDER_REJECTED_BY_BUYER", "ORDER_REJECTED_BY_RETAILER"]
+    assert _body("store_16", AlertKind.NEW_ORDER, results, catalog)["watch"]["filters"] == {"shopIds": [1601]}
 
 
 def test_needs_pick_is_skipped_until_seller_picks(results, catalog) -> None:
     from default_alerts.backend import SkipSuggestion, build_request
 
+    store = load_store_context("store_25")
     sug = next(s for s in results["store_25"].suggestions if s.needs_pick)
     with pytest.raises(SkipSuggestion, match="pick customerId"):
-        build_request("store_25", sug, catalog)
+        build_request(store, sug, catalog)
     with pytest.raises(SkipSuggestion, match="not one of"):
-        build_request("store_25", sug, catalog, {"customerId": "c_sharma"})
-    req = build_request("store_25", sug, catalog, {"customerId": "c_kapil_traders"})
-    assert req.settings == {"customerId": "c_kapil_traders"}
+        build_request(store, sug, catalog, {"customerId": "c_sharma"})
+    body = build_request(store, sug, catalog, {"customerId": "c_kapil_traders"}).body()
+    assert body["watch"]["filters"] == {"shopIds": [2502]}
 
 
-def test_submit_is_dry_run_by_default_and_reports_skips(results, catalog) -> None:
+def test_unmappable_suggestions_are_skipped(catalog) -> None:
+    from default_alerts.backend import SkipSuggestion, build_request
+
+    store = load_store_context("store_01")
+    base = dict(score=0.5, reason="r", evidence=["q"], distinctDays=3)
+    with pytest.raises(SkipSuggestion, match="threshold"):  # LOW_STOCK without a stated/inferable level
+        build_request(store, Suggestion.model_validate(dict(kind="LOW_STOCK", settings={"itemId": "i_atta"}, **base)), catalog)
+    with pytest.raises(SkipSuggestion, match="no backend equivalent"):
+        build_request(store, Suggestion.model_validate(dict(kind="ORDER_STATUS_CHANGE", settings={"status": "returned"}, **base)), catalog)
+    with pytest.raises(SkipSuggestion, match="no numeric shopId"):
+        no_ids = StoreContext.model_validate({"store_id": "s", "store_name": "S", "customers": [{"id": "c_x", "name": "X"}]})
+        build_request(no_ids, Suggestion.model_validate(dict(kind="NEW_ORDER", settings={"customerId": "c_x"}, **base)), catalog)
+    numeric = StoreContext.model_validate({"store_id": "s", "store_name": "S", "customers": [{"id": "77", "name": "X"}]})
+    ok = build_request(numeric, Suggestion.model_validate(dict(kind="NEW_ORDER", settings={"customerId": "77"}, **base)), catalog)
+    assert ok.watch.filters == {"shopIds": [77]}
+
+
+def test_dry_run_builds_everything_sendable(results, catalog) -> None:
     from default_alerts.backend import DryRunClient, submit_suggestions
 
-    report = submit_suggestions(results["store_25"], catalog)
+    store = load_store_context("store_25")
+    report = submit_suggestions(results["store_25"], catalog, store)
     assert len(report.requests) == 2 and len(report.skipped) == 1
     assert report.skipped[0]["kind"] == "PAYMENT_RECEIVED" and all(r.status == 0 for r in report.results)
     client = DryRunClient()
-    picked = submit_suggestions(results["store_25"], catalog, client, picks={
-        i: {"customerId": "c_kapil_steels"} for i, s in enumerate(results["store_25"].suggestions) if s.needs_pick})
-    assert len(picked.requests) == 3 and not picked.skipped and len(client.sent) == 3
+    picks = {i: {"customerId": "c_kapil_steels"} for i, s in enumerate(results["store_25"].suggestions) if s.needs_pick}
+    assert len(submit_suggestions(results["store_25"], catalog, store, client, picks=picks).requests) == 3
 
 
-def test_http_client_with_fake_transport(results, catalog) -> None:
+def test_live_client_needs_approval_and_uses_real_endpoint(results, catalog) -> None:
     from default_alerts.backend import HttpAlertClient, submit_suggestions
 
     calls = []
@@ -585,30 +627,39 @@ def test_http_client_with_fake_transport(results, catalog) -> None:
         calls.append((url, headers, json.loads(body)))
         return (201, "created") if len(calls) == 1 else (422, "invalid")
 
-    client = HttpAlertClient("https://api.example.test/", "tok", post=fake_post)
-    report = submit_suggestions(results["store_25"], catalog, client)
-    assert calls[0][0] == "https://api.example.test/stores/store_25/alerts"
-    assert calls[0][1]["Authorization"] == "Bearer tok" and calls[0][2]["enabled"] is False
+    store = load_store_context("store_25")
+    client = HttpAlertClient("https://api.example.test/", "seller-token-123", post=fake_post)
+    none = submit_suggestions(results["store_25"], catalog, store, client)  # nobody approved anything
+    assert calls == [] and {s["reason"] for s in none.skipped} >= {"not approved by the seller"}
+    report = submit_suggestions(results["store_25"], catalog, store, client, approved={0, 2})
+    assert len(calls) == 2 and calls[0][0] == "https://api.example.test/v2/scheduled-tasks"
+    assert calls[0][1]["Authorization"] == "seller-token-123"  # sent as-is, no "Bearer"
+    assert calls[0][2]["watch"]["source"] == "INVOICE_OVERDUE"
     assert [r.ok for r in report.results] == [True, False] and report.results[1].status == 422
 
     def boom(url, headers, body):
         raise OSError("connection refused")
-    bad = submit_suggestions(results["store_25"], catalog, HttpAlertClient("https://x.test", post=boom))
-    assert all(not r.ok and "refused" in r.body for r in bad.results)
+    bad = submit_suggestions(results["store_25"], catalog, store,
+                             HttpAlertClient("https://x.test", "t", post=boom), approved={0})
+    assert [r.ok for r in bad.results] == [False] and "refused" in bad.results[0].body
 
 
-def test_http_client_requires_url_and_cli_paths(monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+def test_http_client_requires_config_and_cli_paths(monkeypatch: pytest.MonkeyPatch, capsys) -> None:
     from default_alerts.backend import HttpAlertClient
     from default_alerts.pipeline import main
 
     monkeypatch.delenv("ALERTS_API_URL", raising=False)
-    with pytest.raises(ValueError):
+    monkeypatch.delenv("ALERTS_API_TOKEN", raising=False)
+    with pytest.raises(ValueError, match="ALERTS_API_URL"):
         HttpAlertClient()
-    assert main(["--store", "store_25", "--submit", "--send"]) == 2  # refuses to send without a URL
+    with pytest.raises(ValueError, match="seller's own token"):
+        HttpAlertClient("https://x.test")
+    assert main(["--store", "store_25", "--submit", "--send"]) == 2  # live alerts need --approve
+    assert main(["--store", "store_25", "--submit", "--send", "--approve", "0"]) == 2  # no URL/token
     capsys.readouterr()
     assert main(["--store", "store_25", "--submit"]) == 0  # dry run
     out = capsys.readouterr()
-    assert "DRY RUN" in out.err and json.loads(out.out)["requests"][0]["status"] == "SUGGESTED"
+    assert "DRY RUN" in out.err and json.loads(out.out)["requests"][0]["body"]["mode"] == "DIRECT"
 
 
 # =========================================================================== .env loading

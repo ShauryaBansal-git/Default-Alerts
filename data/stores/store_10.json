@@ -5,13 +5,18 @@
     {
       "id": "i_saree",
       "name": "COTTON SAREE",
-      "usualStock": 60
+      "usualStock": 60,
+      "skuIds": [
+        10001,
+        10002
+      ]
     }
   ],
   "customers": [
     {
       "id": "c_sunita",
-      "name": "SUNITA DEVI"
+      "name": "SUNITA DEVI",
+      "shopId": 1001
     }
   ],
   "alerts": [],
