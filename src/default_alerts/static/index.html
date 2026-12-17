@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat to alert triggers</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2433;--muted:#667085;--line:#e2e6ec;--brand:#2457c5;--brand-soft:#e8effc;--ok:#157f4b;--ok-soft:#e5f5ec;--warn:#9a6700;--warn-soft:#fff4d6;--bad:#b42318;--bad-soft:#fde8e6;--code:#f1f3f6}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--card:#181e28;--text:#e8ecf3;--muted:#9aa4b5;--line:#2a3342;--brand:#7aa2ff;--brand-soft:#1d2a47;--ok:#5fd194;--ok-soft:#14301f;--warn:#f0c14b;--warn-soft:#3a2f10;--bad:#ff8f84;--bad-soft:#40201d;--code:#202837}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;margin:0 0 4px} .sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop strong{display:block;font-size:16px} .drop span{color:var(--muted);font-size:13px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+label.opt{display:flex;gap:6px;align-items:center;font-size:14px}
+select,input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+input[type=number]{width:70px}
+button{font:inherit;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+details{margin-top:12px} summary{cursor:pointer;color:var(--muted)}
+.hint{color:var(--muted);font-size:13px;margin:6px 0 0}
+code,pre{background:var(--code);border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+code{padding:1px 5px} pre{padding:12px;overflow:auto;max-height:340px;margin:8px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile b{display:block;font-size:22px} .tile span{color:var(--muted);font-size:12.5px}
+.banner{border-radius:8px;padding:9px 12px;margin:0 0 10px;font-size:14px}
+.banner.warn{background:var(--warn-soft);color:var(--warn)} .banner.bad{background:var(--bad-soft);color:var(--bad)} .banner.info{background:var(--brand-soft);color:var(--brand)}
+.trigger{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--card)}
+.trigger header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.trigger h3{margin:0;font-size:17px} .trigger .what{color:var(--muted);font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;margin-right:6px}
+.badge.habit{background:var(--brand-soft);color:var(--brand)} .badge.explicit{background:var(--ok-soft);color:var(--ok)} .badge.pick{background:var(--warn-soft);color:var(--warn)} .badge.ch{background:var(--code);color:var(--muted)}
+.score{min-width:120px;text-align:right;font-size:12.5px;color:var(--muted)} .bar{height:6px;background:var(--code);border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.chips{margin:10px 0 4px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--code);border-radius:6px;padding:3px 8px;font-size:13px} .chip em{font-style:normal;color:var(--muted)}
+.reason{margin:10px 0 6px}
+blockquote{margin:6px 0;padding:6px 12px;border-left:3px solid var(--line);color:var(--muted);font-size:13.5px;white-space:pre-wrap;word-break:break-word}
+.foot{color:var(--muted);font-size:12.5px;margin-top:8px}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)} .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
+.actions{display:flex;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Chat to alert triggers</h1>
+  <p class="sub">Upload a seller chat as CSV and see which alerts it would trigger. Nothing is created or sent anywhere.</p>
+
+  <section class="card">
+    <label class="drop" id="drop" for="file" tabindex="0">
+      <strong id="dropTitle">Click to choose a CSV file, or drop it here</strong>
+      <span id="dropSub">Columns: <code>message</code>, optional <code>response</code> and <code>timestamp</code> &nbsp;|&nbsp; or <code>from</code>, <code>text</code>, <code>timestamp</code></span>
+    </label>
+    <input id="file" type="file" accept=".csv,text/csv,text/plain" hidden>
+
+    <div class="row">
+      <label class="opt">Repeat rule
+        <select id="gate"><option value="frequency">Frequency (messages)</option><option value="days">Distinct days</option></select>
+      </label>
+      <label class="opt">at least <input id="min" type="number" min="1" value="3"> <span id="unit">messages</span></label>
+      <label class="opt" title="Uses the server's OPENAI_API_KEY"><input id="llm" type="checkbox"> Use LLM for reasons</label>
+    </div>
+
+    <details>
+      <summary>Advanced: store details (customers, items, existing alerts)</summary>
+      <p class="hint">Optional JSON so names in the chat can be matched and existing alerts are not suggested again. Same format as <code>data/stores/store_01.json</code>.</p>
+      <input id="store" type="file" accept=".json,application/json">
+    </details>
+
+    <div class="row">
+      <button class="primary" id="go" disabled>Find triggers</button>
+      <button id="sample" type="button">Try sample chat</button>
+      <span id="status" class="hint"></span>
+    </div>
+  </section>
+
+  <div id="out"></div>
+</main>
+
+<script>
+const SAMPLE = [
+ "message,response",
+ "good morning,Namaste!",
+ "payment aaya kya?,Abhi koi payment nahi aaya.",
+ "koi payment aaya kya aaj,Nahi.",
+ "order deliver ho gaya kya?,Order #1042 delivered hai.",
+ "payment aaya kya,Ek payment aaya hai.",
+ "kaunsa order deliver hua aaj,Do orders deliver hue.",
+ "order delivered hua kya,Haan.",
+ "1000 ke upar order aaye to mujhe whatsapp krna,Theek hai.",
+ "thanks,Welcome!",
+ "aaj ka hisab bhej do,Bhej diya."
+].join("\n");
+
+const KIND = {
+  NEW_ORDER: ["New order", "Notify me when a new order arrives"],
+  ORDER_STATUS_CHANGE: ["Order status change", "Notify me when an order reaches a status"],
+  PAYMENT_RECEIVED: ["Payment received", "Notify me when a payment is received"],
+  LOW_STOCK: ["Low stock", "Notify me when stock drops below a level"],
+  OUT_OF_STOCK: ["Out of stock", "Notify me when an item runs out"],
+  OVERDUE_INVOICES: ["Overdue invoices", "Notify me about invoices overdue for N days"]
+};
+const KEY = {customerId:"Customer", itemId:"Item", minAmount:"Min amount", below:"Below", days:"Overdue days", status:"Status"};
+
+const $ = (s) => document.querySelector(s);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) { if (k === "class") el.className = v; else if (k === "text") el.textContent = v; else el.setAttribute(k, v); }
+  for (const kid of kids.flat()) if (kid != null) el.append(kid);
+  return el;   // all dynamic text goes through textContent / append, never innerHTML
+}
+let csvFile = null, storeObj = null, last = null;
+
+function setFile(f) {
+  csvFile = f;
+  $("#dropTitle").textContent = f ? f.name : "Click to choose a CSV file, or drop it here";
+  $("#dropSub").textContent = f ? (f.size / 1024).toFixed(1) + " KB selected - click to change" : "Columns: message, optional response and timestamp  |  or from, text, timestamp";
+  $("#go").disabled = !f;
+}
+$("#file").addEventListener("change", e => setFile(e.target.files[0] || null));
+const drop = $("#drop");
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => { if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+$("#sample").addEventListener("click", () => { setFile(new File([SAMPLE], "sample_chat.csv", {type: "text/csv"})); run(); });
+$("#gate").addEventListener("change", () => { $("#unit").textContent = $("#gate").value === "days" ? "days" : "messages"; });
+$("#store").addEventListener("change", async e => {
+  const f = e.target.files[0]; storeObj = null;
+  if (!f) return;
+  try { storeObj = JSON.parse(await f.text()); } catch (err) { storeObj = null; show(banner("bad", "The store file is not valid JSON.")); e.target.value = ""; }
+});
+$("#go").addEventListener("click", run);
+
+fetch("/api/health").then(r => r.json()).then(d => {
+  $("#gate").value = d.gate.mode; $("#min").value = d.gate.threshold; $("#unit").textContent = d.gate.mode === "days" ? "days" : "messages";
+  if (!d.llmAvailable) { $("#llm").disabled = true; $("#llm").parentElement.title = "The server has no OPENAI_API_KEY, so the offline mode is used"; }
+}).catch(() => {});
+
+function banner(kind, text) { return h("div", {class: "banner " + kind, text}); }
+function show(...nodes) { const o = $("#out"); o.replaceChildren(...nodes.flat()); }
+
+async function run() {
+  if (!csvFile) return;
+  $("#go").disabled = true; $("#status").textContent = "Analysing...";
+  const q = new URLSearchParams({gate: $("#gate").value, minCount: $("#min").value || "3", useLlm: $("#llm").checked ? "1" : "0"});
+  try {
+    let res;
+    if (storeObj) {
+      res = await fetch("/api/analyze", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({csv: await csvFile.text(), store: storeObj, gate: $("#gate").value, minCount: +$("#min").value || 3, useLlm: $("#llm").checked})});
+    } else {
+      res = await fetch("/api/analyze?" + q, {method: "POST", headers: {"Content-Type": "text/csv"}, body: csvFile});
+    }
+    const data = await res.json();
+    if (!res.ok) { show(banner("bad", data.error || "Request failed")); return; }
+    last = data; render(data);
+  } catch (err) {
+    show(banner("bad", "Could not reach the server: " + err.message));
+  } finally { $("#go").disabled = false; $("#status").textContent = ""; }
+}
+
+function tile(value, label) { return h("div", {class: "tile"}, h("b", {text: String(value)}), h("span", {text: label})); }
+
+function triggerCard(t, dated) {
+  const [title, what] = KIND[t.kind] || [t.kind, ""];
+  const pct = Math.round(t.score * 100);
+  const chips = Object.entries(t.settings).map(([k, v]) => h("span", {class: "chip"}, h("em", {text: (KEY[k] || k) + ": "}), String(v)));
+  const badges = [t.source === "explicit" ? h("span", {class: "badge explicit", text: "Direct request"}) : h("span", {class: "badge habit", text: "Repeated habit"})];
+  if (t.needsPick) badges.push(h("span", {class: "badge pick", text: "Needs a pick"}));
+  (t.requestedChannels || []).forEach(c => badges.push(h("span", {class: "badge ch", text: c})));
+  const pickBox = [];
+  if (t.needsPick) for (const [k, opts] of Object.entries(t.pickOptions)) pickBox.push(banner("warn", "More than one " + (KEY[k] || k).toLowerCase() + " matches. The seller must choose: " + opts.join(", ")));
+  return h("div", {class: "trigger"},
+    h("header", {}, h("div", {}, h("h3", {text: title}), h("div", {class: "what", text: what})),
+      h("div", {class: "score"}, "Confidence " + pct + "%", h("div", {class: "bar"}, h("i", {style: "width:" + pct + "%"})))),
+    h("div", {class: "chips"}, badges, chips.length ? chips : h("span", {class: "chip", text: "No extra settings (applies to everything)"})),
+    pickBox, h("p", {class: "reason", text: t.reason}),
+    t.evidence.map(q => h("blockquote", {text: q})),
+    h("div", {class: "foot", text: "Seen " + t.occurrences + " time(s)" + (dated ? " on " + t.distinctDays + " day(s)" : "")}));
+}
+
+function render(d) {
+  const s = d.summary, nodes = [];
+  nodes.push(h("div", {class: "tiles"}, tile(s.triggersFound, "triggers found"), tile(s.sellerMessages, "seller messages"),
+    tile(s.hasTimestamps ? s.distinctDays : "n/a", "days covered"), tile(s.noiseDropped, "greetings / reports ignored")));
+  nodes.push(banner("info", "Rule used: " + (d.gate.mode === "frequency" ? "the same need in at least " + d.gate.threshold + " messages" : "the same need on at least " + d.gate.threshold + " different days") +
+    ". A clear request such as \"... aaye to batana\" counts immediately."));
+  d.warnings.forEach(w => nodes.push(banner("warn", w)));
+  if (d.tokenUsage.mode === "live") nodes.push(banner("info", "LLM used: " + d.tokenUsage.prompt_tokens + " prompt + " + d.tokenUsage.completion_tokens + " completion tokens."));
+  if (!d.triggers.length) {
+    nodes.push(h("div", {class: "card empty"}, h("b", {text: "No triggers found"}),
+      "Nothing in this chat was repeated often enough, and no direct request for an alert was found."));
+  } else d.triggers.forEach(t => nodes.push(triggerCard(t, s.hasTimestamps)));
+  if (d.unresolvedRequests.length) {
+    nodes.push(h("div", {class: "card"}, h("b", {text: "Requests we understood but could not turn into an alert"}),
+      d.unresolvedRequests.map(u => h("div", {}, h("blockquote", {text: u.quote}), h("div", {class: "foot", text: KIND[u.kind] ? KIND[u.kind][0] + ": " + u.reason : u.reason})))));
+  }
+  const prev = d.backendPreview;
+  nodes.push(h("details", {class: "card"}, h("summary", {text: "Alert-creation requests (dry run, " + prev.requests.length + " ready, " + prev.skipped.length + " held back)"}),
+    prev.skipped.map(k => h("div", {class: "hint", text: "Held back - " + k.kind + ": " + k.reason})),
+    h("pre", {text: JSON.stringify(prev.requests, null, 2)})));
+  const raw = JSON.stringify(d, null, 2);
+  const copy = h("button", {type: "button", text: "Copy JSON"});
+  copy.addEventListener("click", () => navigator.clipboard.writeText(raw).then(() => { copy.textContent = "Copied"; setTimeout(() => copy.textContent = "Copy JSON", 1500); }));
+  const dl = h("button", {type: "button", text: "Download JSON"});
+  dl.addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([raw], {type: "application/json"})); a.download = "triggers.json"; a.click(); URL.revokeObjectURL(a.href); });
+  nodes.push(h("details", {class: "card"}, h("summary", {text: "Full API response (JSON)"}), h("div", {class: "actions"}, copy, dl), h("pre", {text: raw})));
+  show(nodes);
+}
+</script>
+</body>
+</html>

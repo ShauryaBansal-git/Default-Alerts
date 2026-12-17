@@ -50,6 +50,8 @@ def score(candidate: Candidate, chat_end: date) -> float:
     age = (chat_end - date.fromisoformat(candidate.last_date)).days if candidate.last_date else 99
     recency = max(0.0, 1.0 - age / RECENCY_WINDOW_DAYS)
     clarity = 1.0 - (0.3 if candidate.needs_pick else 0.0) - 0.15 * len(candidate.defaulted)
+    if candidate.source == "explicit":  # the seller asked outright: strong signal, ranked high
+        return round(min(max(0.7 + 0.15 * recency + 0.15 * max(clarity, 0.0), 0.0), 1.0), 2)
     total = W_DAYS * days + W_FREQ * freq + W_RECENCY * recency + W_CLARITY * max(clarity, 0.0)
     return round(min(max(total, 0.0), 1.0), 2)
 
@@ -78,6 +80,9 @@ def rank(
             reason=item.reason,
             evidence=item.evidence[:3],
             distinctDays=c.distinct_days,
+            occurrences=max(c.count, 1),
+            source=c.source,
+            requestedChannels=c.channels,
         )
         key = (c.kind.value, repr(sorted(c.settings.items())), c.needs_pick)
         if key not in best or sug.score > best[key].score:

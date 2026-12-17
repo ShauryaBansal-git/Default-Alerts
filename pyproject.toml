@@ -21,9 +21,13 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 default-alerts = "default_alerts.pipeline:main"
+default-alerts-web = "default_alerts.web:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+default_alerts = ["static/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

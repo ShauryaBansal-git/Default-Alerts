@@ -1,3 +1,4 @@
+
 from __future__ import annotations
 
 import re
@@ -18,7 +19,7 @@ from .nlp_filter import (
     mask_text,
     split_clauses,
 )
-from .schemas import PreprocessedChat, StoreContext
+from .schemas import HabitGate, PreprocessedChat, StoreContext, as_gate
 
 # label -> (regex on clean text, alert idea, feasibility note)
 THEMES: list[tuple[str, re.Pattern[str], str, str]] = [
@@ -96,9 +97,13 @@ def _sentiment_label(score: float) -> str:
 
 
 def discover_store(
-    pre: PreprocessedChat, store: StoreContext, min_days: int = 3
+    pre: PreprocessedChat, store: StoreContext, min_days: HabitGate | int = 3
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
-    """Return recurring uncovered clusters for one store plus coverage stats."""
+    """Return recurring uncovered clusters for one store plus coverage stats.
+
+    ``min_days`` is a :class:`HabitGate` or an int meaning N distinct days.
+    """
+    gate = as_gate(min_days)
     stats = {"clauses": 0, "covered": 0, "dropped": 0, "uncovered": 0}
     rows: list[dict[str, Any]] = []
     for msg in pre.seller_messages:
@@ -110,7 +115,7 @@ def discover_store(
                 stats["covered"] += 1
             else:
                 score, urgent = sentiment_of(msg.raw_text, msg.clean_text)
-                rows.append({"text": text, "date": msg.date, "raw": msg.raw_text,
+                rows.append({"text": text, "date": msg.date, "msg": msg.msg_id, "raw": msg.raw_text,
                              "score": score, "urgent": urgent})
     stats["uncovered"] = len(rows)
     if not rows:
@@ -124,7 +129,7 @@ def discover_store(
     clusters = []
     for idxs in groups.values():
         days = sorted({rows[i]["date"] for i in idxs})
-        if len(days) < min_days:
+        if not gate.passes(days, {rows[i]["msg"] for i in idxs}):
             continue
         rep = Counter(masked[i] for i in idxs).most_common(1)[0][0]
         label, idea, feas = _label(rep)

@@ -14,9 +14,12 @@ same source_id; otherwise return one item per candidate. Set keep=false for a ca
 is not a genuine recurring need (for example a periodic report request or a lookup).
 4. Choose up to 3 evidence quotes. Each quote must be copied verbatim, character for \
 character, from the candidate's evidence list. Do not paraphrase or edit quotes.
-5. Write a short plain-language reason (one or two sentences, at most 240 characters) \
+5. A candidate with source=explicit comes from one clear request by the seller, not from a \
+repeated habit; do not reject it for appearing on few days. Phrase its reason as the seller's own \
+request being fulfilled.
+6. Write a short plain-language reason (one or two sentences, at most 240 characters) \
 addressed to the seller, explaining which repeated behaviour the alert would automate.
-6. Output only the structured result.
+7. Output only the structured result.
 """
 
 REFINE_USER_PROMPT = """\

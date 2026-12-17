@@ -92,9 +92,30 @@ def _entity_label(candidate: Candidate, store: StoreContext, key: str) -> str | 
     return table.get(value) if value else None
 
 
+def _explicit_reason(candidate: Candidate, store: StoreContext) -> str:
+    s = candidate.settings
+    item = _entity_label(candidate, store, "itemId") or "an item"
+    cust = _entity_label(candidate, store, "customerId")
+    who = f" from {cust}" if cust else ""
+    phrase = {
+        "NEW_ORDER": f"a new order{who} arrives" + (f" of {s['minAmount']} or more" if "minAmount" in s else ""),
+        "PAYMENT_RECEIVED": f"a payment{who} is received" + (f" of {s['minAmount']} or more" if "minAmount" in s else ""),
+        "LOW_STOCK": f"{item} stock falls below {s.get('below', 'a set level')}",
+        "OUT_OF_STOCK": f"{item} runs out of stock",
+        "OVERDUE_INVOICES": f"invoices{who} are overdue by {s.get('days', '')}+ days",
+        "ORDER_STATUS_CHANGE": f"an order{who} is {s.get('status', 'updated')}",
+    }[candidate.kind.value]
+    return f"You asked to be told when {phrase}; this alert does that automatically."
+
+
 def template_reason(candidate: Candidate, store: StoreContext) -> str:
     """Deterministic plain-language reason."""
-    n, last = candidate.distinct_days, candidate.last_date
+    if candidate.source == "explicit":
+        return _explicit_reason(candidate, store)
+    last = candidate.last_date
+    d = candidate.distinct_days
+    freq = f"{candidate.count} times" + (f" on {d} days" if d > 1 else "")
+    latest = f" (latest {last})" if d > 1 else ""
     item = _entity_label(candidate, store, "itemId")
     cust = _entity_label(candidate, store, "customerId")
     who = f" for {cust}" if cust else ""
@@ -104,18 +125,18 @@ def template_reason(candidate: Candidate, store: StoreContext) -> str:
     kind = candidate.kind.value
     if kind == "LOW_STOCK":
         thr = f" below {s['below']}" if "below" in s else ""
-        return f"You checked how much {item or 'this item'} is left on {n} different days (latest {last}); get told when it drops{thr}."
+        return f"You checked how much {item or 'this item'} is left {freq}{latest}; get told when it drops{thr}."
     if kind == "OUT_OF_STOCK":
-        return f"You asked whether {item or 'this item'} had run out on {n} different days (latest {last}); get told the moment it does."
+        return f"You asked whether {item or 'this item'} had run out {freq}{latest}; get told the moment it does."
     if kind == "PAYMENT_RECEIVED":
         amt = f" of {s['minAmount']} or more" if "minAmount" in s else ""
-        return f"You asked if a payment{amt} had arrived{who} on {n} different days (latest {last}); get told as soon as one does."
+        return f"You asked if a payment{amt} had arrived{who} {freq}{latest}; get told as soon as one does."
     if kind == "OVERDUE_INVOICES":
-        return f"You kept asking about dues pending {s.get('days', '')} days{who} on {n} different days (latest {last}); get told when invoices become overdue.".replace("  ", " ")
+        return f"You kept asking about dues pending {s.get('days', '')} days{who} {freq}{latest}; get told when invoices become overdue.".replace("  ", " ")
     if kind == "NEW_ORDER":
         amt = f" worth {s['minAmount']} or more" if "minAmount" in s else ""
-        return f"You asked about new orders{amt}{who} on {n} different days (latest {last}); get told when one comes in."
-    return f"You asked whether orders{who} were {s.get('status', 'updated')} on {n} different days (latest {last}); get told when that happens."
+        return f"You asked about new orders{amt}{who} {freq}{latest}; get told when one comes in."
+    return f"You asked whether orders{who} were {s.get('status', 'updated')} {freq}{latest}; get told when that happens."
 
 
 def offline_refine(candidates: list[Candidate], store: StoreContext) -> list[RefinedCandidate]:
@@ -135,9 +156,11 @@ def build_payload(candidates: list[Candidate]) -> str:
         rows.append({
             "id": idx,
             "kind": c.kind.value,
+            **({"source": "explicit"} if c.source == "explicit" else {}),
             "settings": c.settings,
             "needsPick": c.needs_pick,
             "pickOptions": c.pick_options,
+            "occurrences": c.count,
             "distinctDays": c.distinct_days,
             "lastSeen": c.last_date,
             "evidence": pick_evidence(c, PAYLOAD_EVIDENCE),
@@ -281,13 +304,48 @@ def invoke_structured(llm: Any, schema: type[BaseModel], system: str, user: str)
     Returns ``(parsed, prompt_tokens, completion_tokens)``; token counts come from the API's
     usage metadata when present, otherwise they are estimated.
     """
-    structured = llm.with_structured_output(schema, include_raw=True)
+    # Some OpenAI-compatible providers (e.g. Gemini) need a different structured-output method:
+    # set DEFAULT_ALERTS_STRUCTURED_METHOD to json_schema, function_calling or json_mode.
+    method = os.environ.get("DEFAULT_ALERTS_STRUCTURED_METHOD")
+    kwargs: dict[str, Any] = {"include_raw": True, **({"method": method} if method else {})}
+    structured = llm.with_structured_output(schema, **kwargs)
     result = structured.invoke([("system", system), ("human", user)])
     parsed = result.get("parsed") if isinstance(result, dict) else result
     raw = result.get("raw") if isinstance(result, dict) else None
     if parsed is None:
-        raise ValueError("LLM returned no parsable output")
+        err = result.get("parsing_error") if isinstance(result, dict) else None
+        raise ValueError(f"LLM returned no parsable output{f': {err}' if err else ''}")
     meta = getattr(raw, "usage_metadata", None) or {}
     prompt_toks = int(meta.get("input_tokens", estimate_tokens(system + user)))
     comp_toks = int(meta.get("output_tokens", estimate_tokens(parsed.model_dump_json())))
     return parsed, prompt_toks, comp_toks
+
+
+class _Ping(BaseModel):
+    """Tiny schema used by :func:`check_llm`."""
+
+    ok: bool
+    word: str
+
+
+def check_llm(llm: Any | None = None) -> dict[str, Any]:
+    """Make one tiny structured call and report what happened (never prints the API key).
+
+    Returns a dict with the provider settings in use and either ``ok=True`` plus the reply and
+    token counts, or ``ok=False`` plus the error text. Use it to test a provider such as Gemini.
+    """
+    info: dict[str, Any] = {
+        "base_url": os.environ.get("OPENAI_API_BASE") or "OpenAI default",
+        "model": os.environ.get("DEFAULT_ALERTS_MODEL", "gpt-4o-mini"),
+        "structured_method": os.environ.get("DEFAULT_ALERTS_STRUCTURED_METHOD") or "library default",
+        "key_set": bool(os.environ.get("OPENAI_API_KEY")),
+    }
+    if llm is None and not info["key_set"]:
+        return {**info, "ok": False, "error": "OPENAI_API_KEY is not set (check your .env)"}
+    try:
+        parsed, p, c = invoke_structured(
+            llm if llm is not None else _default_llm(), _Ping,
+            "Return ok=true and word='pong'.", "ping")
+        return {**info, "ok": True, "reply": parsed.model_dump(), "prompt_tokens": p, "completion_tokens": c}
+    except Exception as exc:  # report, never raise
+        return {**info, "ok": False, "error": f"{type(exc).__name__}: {str(exc)[:500]}"}

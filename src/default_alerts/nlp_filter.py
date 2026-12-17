@@ -11,7 +11,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion, Pipeline
 
-from .schemas import Clause, PreprocessedChat, StoreContext
+from .schemas import Clause, HabitGate, PreprocessedChat, StoreContext, as_gate
 
 # --------------------------------------------------------------------------- rules
 
@@ -197,9 +197,13 @@ class Stage2Result:
 
 
 def filter_and_cluster(
-    pre: PreprocessedChat, store: StoreContext, min_distinct_days: int
+    pre: PreprocessedChat, store: StoreContext, gate: HabitGate | int
 ) -> Stage2Result:
-    """Run Stage 2 and return clauses from clusters spanning >= ``min_distinct_days`` days."""
+    """Run Stage 2 and return clauses from clusters that pass the habit gate.
+
+    ``gate`` is a :class:`HabitGate` (frequency or distinct days) or an int meaning N distinct days.
+    """
+    gate = as_gate(gate)
     from .nlp_extract import strong_kind_signal  # local import avoids a cycle
 
     stats = {"messages": len(pre.seller_messages), "clauses": 0, "noise": 0,
@@ -223,10 +227,12 @@ def filter_and_cluster(
     vocab = _entity_token_vocab(store)
     docs = [f"{mask_text(c.text, vocab)} {intent_hints(c.text)}" for c in raw_clauses]
     labels = cluster_texts(docs)
-    days_per_cluster: dict[int, set[str]] = {}
+    dates_per: dict[int, set[str]] = {}
+    msgs_per: dict[int, set[int]] = {}
     for clause, label in zip(raw_clauses, labels, strict=True):
         clause.cluster_id = label
-        days_per_cluster.setdefault(label, set()).add(clause.date)
-    kept = [c for c in raw_clauses if len(days_per_cluster[c.cluster_id]) >= min_distinct_days]
+        dates_per.setdefault(label, set()).add(clause.date)
+        msgs_per.setdefault(label, set()).add(clause.msg_id)
+    kept = [c for c in raw_clauses if gate.passes(dates_per[c.cluster_id], msgs_per[c.cluster_id])]
     stats["dropped_by_gate"] = len(raw_clauses) - len(kept)
     return Stage2Result(kept, stats)

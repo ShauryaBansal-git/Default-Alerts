@@ -41,7 +41,7 @@ _SIGNALS: list[tuple[AlertKind, re.Pattern[str], float]] = [
     (AlertKind.LOW_STOCK, re.compile(r"\bbacha\b"), 2.0),
     (AlertKind.LOW_STOCK, re.compile(r"\bkitna\b.{0,14}\b(stock|maal|bacha)\b"), 1.5),
     (AlertKind.LOW_STOCK, re.compile(r"\bstock\s+(kitna|check|kam|low|batao|bata|level)\b"), 3.0),
-    (AlertKind.LOW_STOCK, re.compile(r"\b(stock|maal)\b.{0,24}\b(kam|niche|below|low)\b"), 3.0),
+    (AlertKind.LOW_STOCK, re.compile(r"\b(stock|maal)\b.{0,24}\b(kam|niche|neeche|neche|below|low)\b"), 3.0),
     (AlertKind.LOW_STOCK, re.compile(r"\b(below|under|less than)\s+\d+"), 2.0),
     # PAYMENT_RECEIVED
     (AlertKind.PAYMENT_RECEIVED, re.compile(r"\b(payment|paisa|paise|amount|upi|transfer)\b"), 1.0),
@@ -52,8 +52,13 @@ _SIGNALS: list[tuple[AlertKind, re.Pattern[str], float]] = [
     (AlertKind.PAYMENT_RECEIVED,
      re.compile(r"\b(aaya|aaye|mila|received)\b.{0,15}\b(payment|paisa|paise)\b"), 3.0),
     (AlertKind.PAYMENT_RECEIVED, re.compile(r"\bpaid\b"), 2.0),
+    (AlertKind.PAYMENT_RECEIVED, re.compile(r"\b(payment|paisa|paise)\b.{0,15}\b(aate hi|aane par)\b"), 3.0),
     # OVERDUE_INVOICES
-    (AlertKind.OVERDUE_INVOICES, re.compile(r"\b(pending|udhaar|outstanding|balance)\b"), 2.0),
+    (AlertKind.OVERDUE_INVOICES, re.compile(r"\b(udhaar|outstanding|balance)\b"), 2.0),
+    # "pending shipments / orders / entries" are not unpaid invoices
+    (AlertKind.OVERDUE_INVOICES, re.compile(
+        r"(?<!shipments )(?<!shipment )(?<!orders )(?<!order )(?<!deliveries )(?<!entries )(?<!sync )"
+        r"\bpending\b(?!\s+(?:shipments?|deliver\w*|entries|records?|orders?|sync|items?))"), 2.0),
     (AlertKind.OVERDUE_INVOICES, re.compile(r"\b(overdue|outstanding)\b"), 3.0),
     (AlertKind.OVERDUE_INVOICES, re.compile(r"\binvoices?\b"), 1.0),
     (AlertKind.OVERDUE_INVOICES, re.compile(r"\binvoices?\b.{0,25}\b(pending|overdue|days)\b"), 2.0),
@@ -61,6 +66,7 @@ _SIGNALS: list[tuple[AlertKind, re.Pattern[str], float]] = [
     (AlertKind.NEW_ORDER, re.compile(r"\b(naya|nayi|naye|new)\s+orders?\b"), 4.0),
     (AlertKind.NEW_ORDER, re.compile(r"\borders?\s+(aaya|aaye|aayi|mila|mile|aa)\b"), 3.0),
     (AlertKind.NEW_ORDER, re.compile(r"\b(koi|kitne)\s+orders?\b"), 2.0),
+    (AlertKind.NEW_ORDER, re.compile(r"\borders?\b.{0,20}\b(lagte hi|aate hi|aane par|place hote hi|place ho)\b"), 3.0),
     (AlertKind.NEW_ORDER, re.compile(r"\borders?\b"), 1.0),
     # ORDER_STATUS_CHANGE
     (AlertKind.ORDER_STATUS_CHANGE,
@@ -75,12 +81,12 @@ _STATUS_RE = re.compile(r"\b(delivered|cancelled|dispatched|shipped|returned|con
 _DAYS_RE = re.compile(r"\b(\d{1,3})\s*days?\b")
 _WEEKS_RE = re.compile(r"\b(\d{1,2})\s*(?:weeks?|hafte|hafta)\b")
 _MIN_AMOUNT_RES = [
-    re.compile(r"\b(\d{3,7})\s*(?:rs\s*)?(?:se\s+)?(?:upar|zyada|jyada|above|more|bada|badi)\b"),
+    re.compile(r"\b(\d{3,7})\s*(?:rs\s*)?(?:(?:se|ke)\s+)?(?:upar|zyada|jyada|above|more|bada|badi)\b"),
     re.compile(r"\b(?:above|over|minimum|min|atleast|more than)\s*(?:rs\s*)?(\d{3,7})\b"),
-    re.compile(r"\brs\s*(\d{3,7})\s*(?:se\s+)?(?:upar|zyada|jyada|above)\b"),
+    re.compile(r"\brs\s*(\d{3,7})\s*(?:(?:se|ke)\s+)?(?:upar|zyada|jyada|above)\b"),
 ]
 _BELOW_RES = [
-    re.compile(r"\b(\d{1,5})\s*(?:[a-z]+\s+)?se\s+(?:kam|niche)\b"),
+    re.compile(r"\b(\d{1,5})\s*(?:[a-z]+\s+)?se\s+(?:kam|niche|neeche|neche)\b"),
     re.compile(r"\b(?:below|under|less than)\s*(\d{1,5})\b"),
     re.compile(r"\b(\d{1,5})\s*(?:[a-z]+\s+)?(?:se\s+)?(?:below|kam hone|kam ho)\b"),
 ]
@@ -280,8 +286,8 @@ def _evidence(clauses: list[Clause]) -> list[EvidenceRef]:
 def extract_candidates(
     stage2: Stage2Result, pre: PreprocessedChat, store: StoreContext, catalog: AlertCatalog
 ) -> list[Candidate]:
-    """Turn Stage 2 clauses into catalog-valid habit candidates (>= minDistinctDays days)."""
-    min_days = catalog.min_distinct_days
+    """Turn Stage 2 clauses into catalog-valid habit candidates (passing the habit gate)."""
+    gate = catalog.gate
     item_idx, cust_idx = build_indexes(store)
     items_by_id = {i.id: i for i in store.items}
 
@@ -315,7 +321,7 @@ def extract_candidates(
         for (status, ids), members in keyed.items():
             if not ids:
                 continue
-            if len({m.clause.date for m in members}) >= min_days:
+            if gate.passes({m.clause.date for m in members}, {m.clause.msg_id for m in members}):
                 specific_groups.append((status, ids, members))
                 promoted.update(id(m) for m in members)
 
@@ -330,7 +336,7 @@ def extract_candidates(
             if cand:
                 candidates.append(cand)
         for status, members in generic.items():
-            if len({m.clause.date for m in members}) >= min_days:
+            if gate.passes({m.clause.date for m in members}, {m.clause.msg_id for m in members}):
                 cand = _build(kind, members, (), status, pre, store, items_by_id, multi_msgs)
                 if cand:
                     candidates.append(cand)

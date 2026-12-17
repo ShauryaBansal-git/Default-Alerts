@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import datetime
 from enum import StrEnum
 from typing import Any, Literal
@@ -46,6 +47,36 @@ class AlertKindSpec(BaseModel):
         return self
 
 
+class HabitGate(BaseModel):
+    """Rule deciding when a repeated need counts as a habit.
+
+    ``frequency``: the need must appear in at least ``min_occurrences`` messages (any days).
+    ``days``: it must appear on at least ``min_distinct_days`` distinct calendar days.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, extra="forbid")
+
+    mode: Literal["days", "frequency"] = "days"
+    min_occurrences: int = Field(default=3, alias="minOccurrences", ge=1)
+    min_distinct_days: int = Field(default=3, alias="minDistinctDays", ge=1)
+
+    def passes(self, dates: Iterable[str], msg_ids: Iterable[int]) -> bool:
+        """True if the given dates / message ids satisfy the gate."""
+        if self.mode == "frequency":
+            return len(set(msg_ids)) >= self.min_occurrences
+        return len(set(dates)) >= self.min_distinct_days
+
+    @property
+    def threshold(self) -> int:
+        """The number that must be reached (messages or days, depending on ``mode``)."""
+        return self.min_occurrences if self.mode == "frequency" else self.min_distinct_days
+
+
+def as_gate(value: HabitGate | int) -> HabitGate:
+    """Accept a gate, or an int meaning "at least N distinct days"."""
+    return value if isinstance(value, HabitGate) else HabitGate(mode="days", min_distinct_days=int(value))
+
+
 class AlertCatalog(BaseModel):
     """The alert catalog (``alert_kinds.json``)."""
 
@@ -55,6 +86,13 @@ class AlertCatalog(BaseModel):
     max_suggestions: int = Field(alias="maxSuggestions", ge=1)
     min_distinct_days: int = Field(alias="minDistinctDays", ge=1)
     alert_kinds: list[AlertKindSpec] = Field(alias="alertKinds")
+    habit_gate: HabitGate | None = Field(default=None, alias="habitGate")
+
+    @property
+    def gate(self) -> HabitGate:
+        """The active habit gate (``minDistinctDays`` is used for the days mode)."""
+        g = self.habit_gate or HabitGate(mode="days")
+        return g.model_copy(update={"min_distinct_days": self.min_distinct_days})
 
     def get(self, kind: AlertKind | str) -> AlertKindSpec:
         """Return the spec for ``kind`` or raise ``KeyError``."""
@@ -216,6 +254,8 @@ class Candidate(BaseModel):
     defaulted: list[str] = Field(default_factory=list, description="Slots filled by a default.")
     kind_margin: float = 0.0
     multi_intent: bool = False
+    source: Literal["habit", "explicit"] = "habit"
+    channels: list[str] = Field(default_factory=list, description="Delivery channels the seller asked for.")
 
     @property
     def distinct_days(self) -> int:
@@ -245,6 +285,9 @@ class Suggestion(BaseModel):
     reason: str
     evidence: list[str] = Field(default_factory=list, max_length=3)
     distinct_days: int = Field(alias="distinctDays", ge=1)
+    source: Literal["habit", "explicit"] = "habit"
+    requested_channels: list[str] = Field(default_factory=list, alias="requestedChannels")
+    occurrences: int = Field(default=1, ge=1, description="Number of seller messages behind the suggestion.")
 
 
 class TokenUsage(BaseModel):
@@ -265,6 +308,14 @@ class TokenUsage(BaseModel):
         return max(0.0, 1.0 - self.sent_tokens / self.baseline_tokens)
 
 
+class UnresolvedRequest(BaseModel):
+    """An explicit alert request that was understood but could not become a suggestion."""
+
+    kind: str
+    quote: str
+    reason: str
+
+
 class SuggestionResult(BaseModel):
     """Pipeline result for one store."""
 
@@ -272,6 +323,7 @@ class SuggestionResult(BaseModel):
 
     store_id: str
     suggestions: list[Suggestion] = Field(default_factory=list)
+    unresolved_requests: list[UnresolvedRequest] = Field(default_factory=list)
     token_usage: TokenUsage = Field(default_factory=TokenUsage)
 
 

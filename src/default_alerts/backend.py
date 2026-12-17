@@ -1,28 +1,3 @@
-"""Backend adapter: turns approved suggestions into MEA alert-creation requests.
-
-Contract (from the backend team's sample bodies)::
-
-    POST {ALERTS_API_URL}/v2/scheduled-tasks
-    Authorization: <the seller's own token>      (sent exactly as given, no "Bearer" added)
-
-An alert is a scheduled task with ``trigger.kind = "WATCH"`` and ``mode = "DIRECT"``. The body has
-``title, instructionSummary, trigger, watch{source, filters}, mode, plan, instruction, delivery``.
-There is no draft state and ``isActive`` is not sent on create: **a created alert is live**, so
-requests may only be sent after the seller approved that suggestion. Dry-run is the default.
-
-Mapping of our kinds to ``watch.source`` / ``filters``::
-
-    NEW_ORDER            ORDER_PLACED          minAmount, shopIds
-    ORDER_STATUS_CHANGE  ORDER_STATUS_CHANGED  toStatuses, (shopIds)
-    PAYMENT_RECEIVED     PAYMENT_RECEIVED      minAmount, shopIds
-    LOW_STOCK            STOCK_BELOW           skuIds, threshold = below
-    OUT_OF_STOCK         STOCK_BELOW           skuIds, threshold = 0
-    OVERDUE_INVOICES     INVOICE_OVERDUE       minDaysOverdue = days, (shopIds)
-
-Not handled yet (needs the backend's ``watch-catalog`` response): checking that a source/filter is
-offered, and ``timeOfDay`` / ``intervalMinutes`` for scheduled sources.
-"""
-
 from __future__ import annotations
 
 import json
@@ -81,6 +56,7 @@ class Instruction(BaseModel):
 
 class Delivery(BaseModel):
     channels: list[str] = Field(default_factory=lambda: ["APP"])
+    email: dict[str, str] | None = None  # only sent when EMAIL is a channel
 
 
 class AlertRequest(BaseModel):
@@ -97,7 +73,10 @@ class AlertRequest(BaseModel):
 
     def body(self) -> dict[str, Any]:
         """JSON-ready body (field names exactly as the backend expects)."""
-        return self.model_dump(mode="json")
+        body = self.model_dump(mode="json")
+        if body["delivery"].get("email") is None:
+            body["delivery"].pop("email", None)
+        return body
 
 
 class SkipSuggestion(ValueError):
@@ -143,6 +122,18 @@ def _title(kind: AlertKind, s: dict[str, Any], who: str | None, what: str | None
     else:
         text = "New orders" + (f": {who}" if who else "")
     return text[:60]
+
+
+def _delivery(suggestion: Suggestion, catalog: AlertCatalog) -> Delivery:
+    """APP always (so the alert still reaches the seller), plus the channels the seller asked for.
+
+    NOTE: a WhatsApp channel normally also needs a ``whatsappTemplate`` chosen from the store's
+    templates; that is not attached here and must be handled by the backend / next iteration.
+    """
+    wanted = {CHANNEL_MAP.get(catalog.default_channel, "APP"), *suggestion.requested_channels}
+    channels = [c for c in ("APP", "WHATSAPP", "EMAIL") if c in wanted]
+    email = {"to": "GMAIL", "subject": "{title}", "body": "{message}"} if "EMAIL" in channels else None
+    return Delivery(channels=channels, email=email)
 
 
 def build_request(
@@ -200,7 +191,7 @@ def build_request(
         instructionSummary=suggestion.reason[:200],
         watch=Watch(source=SOURCE_BY_KIND[kind], filters=filters),
         instruction=Instruction(sourceRequest=suggestion.evidence[-1][:500]),
-        delivery=Delivery(channels=[CHANNEL_MAP.get(suggestion.channel, "APP")]),
+        delivery=_delivery(suggestion, catalog),
     )
 
 

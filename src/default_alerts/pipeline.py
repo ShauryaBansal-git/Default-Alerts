@@ -1,9 +1,3 @@
-"""End-to-end orchestrator and CLI.
-
-Stage 1 preprocess -> Stage 2 filter/cluster/gate -> Stage 3 extract -> suppress ->
-Stage 4a selective LLM refine -> Stage 4b rank. Suggestions are proposals only; nothing is
-ever enabled automatically.
-"""
 
 from __future__ import annotations
 
@@ -17,20 +11,24 @@ from typing import Any
 from . import llm_refine, ranking
 from .loaders import (
     list_store_ids,
+    load_chat_csv,
     load_env_file,
     load_alert_catalog,
     load_expected,
     load_store_chats,
     load_store_context,
 )
+from .explicit_requests import extract_explicit, merge_with_habits
 from .nlp_extract import extract_candidates
 from .nlp_filter import filter_and_cluster
 from .preprocessing import preprocess_chat
 from .schemas import (
     AlertCatalog,
+    HabitGate,
     StoreChatHistory,
     StoreContext,
     SuggestionResult,
+    UnresolvedRequest,
 )
 
 
@@ -43,8 +41,10 @@ def run_pipeline(
 ) -> SuggestionResult:
     """Run all stages on already-loaded inputs."""
     pre = preprocess_chat(history)
-    stage2 = filter_and_cluster(pre, store, catalog.min_distinct_days)
+    stage2 = filter_and_cluster(pre, store, catalog.gate)
     candidates = extract_candidates(stage2, pre, store, catalog)
+    explicit, unresolved = extract_explicit(pre, store, catalog)  # one clear request is enough
+    candidates = merge_with_habits(candidates, explicit)
     candidates = ranking.suppress_existing(candidates, store)  # don't pay LLM tokens for these
 
     baseline_text = json.dumps(
@@ -58,7 +58,20 @@ def run_pipeline(
         if history.messages else date.today()
     )
     suggestions = ranking.rank(refined, store, catalog, chat_end)
-    return SuggestionResult(store_id=store.store_id, suggestions=suggestions, token_usage=usage)
+    return SuggestionResult(
+        store_id=store.store_id, suggestions=suggestions, token_usage=usage,
+        unresolved_requests=[UnresolvedRequest(kind=u.kind, quote=u.quote, reason=u.reason) for u in unresolved])
+
+
+def with_gate(catalog: AlertCatalog, mode: str | None = None, count: int | None = None) -> AlertCatalog:
+    """Return ``catalog`` with the habit gate overridden (``mode``: days/frequency, ``count``: threshold)."""
+    if mode is None and count is None:
+        return catalog
+    g = catalog.gate
+    mode = mode or g.mode
+    gate = HabitGate(mode=mode, minOccurrences=count if (mode == "frequency" and count) else g.min_occurrences,
+                     minDistinctDays=count if (mode == "days" and count) else g.min_distinct_days)  # type: ignore[arg-type]
+    return catalog.model_copy(update={"habit_gate": gate, "min_distinct_days": gate.min_distinct_days})
 
 
 def run_store(
@@ -66,12 +79,13 @@ def run_store(
     data_dir: Path | str | None = None,
     use_llm: bool | None = None,
     llm: Any | None = None,
+    catalog: AlertCatalog | None = None,
 ) -> SuggestionResult:
     """Load a store (via ``loaders``) and run the pipeline."""
     return run_pipeline(
         load_store_context(store_id, data_dir),
         load_store_chats(store_id, data_dir),
-        load_alert_catalog(),
+        catalog or load_alert_catalog(),
         use_llm=use_llm,
         llm=llm,
     )
@@ -82,7 +96,7 @@ def _sig(kind: Any, settings: dict[str, Any], needs_pick: bool) -> tuple[str, st
 
 
 def evaluate_all(
-    data_dir: Path | str | None = None, use_llm: bool | None = False
+    data_dir: Path | str | None = None, use_llm: bool | None = False, catalog: AlertCatalog | None = None
 ) -> dict[str, Any]:
     """Run every store and compare against ``expected/``.
 
@@ -92,9 +106,10 @@ def evaluate_all(
     """
     rows: list[dict[str, Any]] = []
     tp = fp = fn = 0
+    catalog = catalog or load_alert_catalog()
     for sid in list_store_ids(data_dir):
-        result = run_store(sid, data_dir, use_llm=use_llm)
-        exp = load_expected(sid, data_dir)
+        result = run_store(sid, data_dir, use_llm=use_llm, catalog=catalog)
+        exp = load_expected(sid, data_dir, catalog.gate.mode)
         got = {_sig(s.kind, s.settings, s.needs_pick) for s in result.suggestions}
         want = {_sig(e.kind, e.settings, e.needs_pick) for e in exp.suggestions}
         tp, fp, fn = tp + len(got & want), fp + len(got - want), fn + len(want - got)
@@ -118,9 +133,12 @@ def evaluate_all(
     }
 
 
-def format_summary(report: dict[str, Any]) -> str:
+def format_summary(report: dict[str, Any], gate: HabitGate | None = None) -> str:
     """Human-readable summary of ``evaluate_all`` output."""
-    lines = ["store      exact  #sug  tokens(sent/full)  reduction"]
+    lines = []
+    if gate:
+        lines.append(f"Habit gate: {gate.mode} (>= {gate.threshold} {'messages' if gate.mode == 'frequency' else 'distinct days'})")
+    lines.append("store      exact  #sug  tokens(sent/full)  reduction")
     for r in report["stores"]:
         flag = "OK " if r["exact"] else "BAD"
         lines.append(
@@ -140,12 +158,14 @@ def format_summary(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def run_discovery(data_dir: Path | str | None = None, min_days: int | None = None) -> tuple[list[Any], dict[str, int]]:
+def run_discovery(
+    data_dir: Path | str | None = None, min_days: int | None = None, catalog: AlertCatalog | None = None
+) -> tuple[list[Any], dict[str, int]]:
     """Find recurring seller needs not covered by any catalog kind, across all stores."""
     from .discovery import discover_store, merge_themes
 
-    catalog = load_alert_catalog()
-    days = min_days or catalog.min_distinct_days
+    catalog = catalog or load_alert_catalog()
+    days: Any = min_days or catalog.gate
     per_store: dict[str, list[dict[str, Any]]] = {}
     totals = {"clauses": 0, "covered": 0, "dropped": 0, "uncovered": 0}
     for sid in list_store_ids(data_dir):
@@ -163,6 +183,10 @@ def main(argv: list[str] | None = None) -> int:
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--store", help="run one store and print its suggestions as JSON")
     group.add_argument("--all", action="store_true", help="evaluate every store (default)")
+    group.add_argument("--csv", help="run on a message,response CSV file (no timestamps; uses the "
+                                     "frequency gate) and print the suggestions as JSON")
+    group.add_argument("--check-llm", action="store_true",
+                       help="make one tiny call to the configured LLM provider and report the result")
     group.add_argument("--discover", action="store_true",
                        help="list recurring needs no alert kind covers, then finalize which can be alerts "
                             "(LLM with --use-llm, offline heuristic otherwise)")
@@ -172,23 +196,49 @@ def main(argv: list[str] | None = None) -> int:
                         help="with --submit: really POST to ALERTS_API_URL (creates LIVE alerts)")
     parser.add_argument("--approve", help="with --send: comma-separated suggestion indexes the "
                                           "seller approved, e.g. 0,2")
+    parser.add_argument("--gate", choices=["frequency", "days"],
+                        help="habit gate: count messages (frequency) or distinct days (default: alert_kinds.json)")
+    parser.add_argument("--min-count", type=int,
+                        help="threshold for the gate: messages (frequency) or days (days)")
+    parser.add_argument("--store-file", help="with --csv: StoreContext JSON (items, customers, alerts)")
     parser.add_argument("--min-days", type=int, help="distinct-day gate for --discover (default: catalog)")
     parser.add_argument("--json", action="store_true", help="JSON output for --discover")
     parser.add_argument("--data-dir", help="directory with stores/, chats/, expected/")
     parser.add_argument("--use-llm", action="store_true",
                         help="call ChatOpenAI (needs OPENAI_API_KEY); default is offline")
     args = parser.parse_args(argv)
+    if (args.submit or args.send or args.approve) and not args.store:
+        parser.error("--submit/--send/--approve need a store, e.g. --store store_25 --submit")
+    if (args.send or args.approve) and not args.submit:
+        parser.error("--send/--approve only work together with --submit")
     load_env_file()  # picks up OPENAI_API_KEY etc. from .env (real env vars take priority)
     use_llm = True if args.use_llm else False
+    if args.check_llm:
+        from .llm_refine import check_llm
+
+        info = check_llm()
+        for key, value in info.items():
+            print(f"{key:18} {value}")
+        print("\nRESULT:", "LLM call works" if info["ok"] else "LLM call FAILED (the pipeline would fall back offline)")
+        return 0 if info["ok"] else 1
+    catalog = with_gate(load_alert_catalog(), args.gate or ("frequency" if args.csv else None), args.min_count)
+
+    if args.csv:
+        history = load_chat_csv(args.csv)
+        store = (StoreContext.model_validate(json.loads(Path(args.store_file).read_text(encoding="utf-8")))
+                 if args.store_file else StoreContext(store_id="csv_store", store_name="CSV"))
+        result = run_pipeline(store, history, catalog, use_llm=use_llm)
+        print(json.dumps(result.model_dump(mode="json", by_alias=True), ensure_ascii=False, indent=2))
+        return 0
 
     if args.discover:
         from .discovery import finalize_themes, format_finalized, format_themes
 
-        themes, stats = run_discovery(args.data_dir, args.min_days)
+        themes, stats = run_discovery(args.data_dir, args.min_days, catalog)
         baseline = json.dumps([
             [m.text for m in load_store_chats(sid, args.data_dir).messages]
             for sid in list_store_ids(args.data_dir)], ensure_ascii=False)
-        final, usage = finalize_themes(themes, load_alert_catalog(), baseline, use_llm=use_llm)
+        final, usage = finalize_themes(themes, catalog, baseline, use_llm=use_llm)
         if args.json:
             print(json.dumps({"stats": stats, "themes": [t.model_dump() for t in themes],
                               "final": [f.model_dump() for f in final],
@@ -199,7 +249,7 @@ def main(argv: list[str] | None = None) -> int:
             print(format_finalized(final, usage))
         return 0
     if args.store:
-        result = run_store(args.store, args.data_dir, use_llm=use_llm)
+        result = run_store(args.store, args.data_dir, use_llm=use_llm, catalog=catalog)
         if args.submit:
             from .backend import HttpAlertClient, submit_suggestions
 
@@ -213,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
             except ValueError as exc:
                 print(f"error: {exc}", file=sys.stderr)
                 return 2
-            report = submit_suggestions(result, load_alert_catalog(),
+            report = submit_suggestions(result, catalog,
                                         load_store_context(args.store, args.data_dir), client,
                                         approved=approved)
             mode = "SENT (live alerts created)" if args.send else "DRY RUN (nothing sent)"
@@ -223,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0 if all(r.ok for r in report.results) else 1
         print(json.dumps(result.model_dump(mode="json", by_alias=True), ensure_ascii=False, indent=2))
         return 0
-    print(format_summary(evaluate_all(args.data_dir, use_llm=use_llm)))
+    print(format_summary(evaluate_all(args.data_dir, use_llm=use_llm, catalog=catalog), catalog.gate))
     return 0
 
 

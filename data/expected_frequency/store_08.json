@@ -1,0 +1,17 @@
+{
+  "store_id": "store_08",
+  "suggestions": [
+    {
+      "kind": "OUT_OF_STOCK",
+      "settings": {
+        "itemId": "i_cement"
+      },
+      "needsPick": false
+    },
+    {
+      "kind": "PAYMENT_RECEIVED",
+      "settings": {},
+      "needsPick": false
+    }
+  ]
+}

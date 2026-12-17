@@ -23,6 +23,9 @@ default-alerts --store store_25 # JSON suggestions for one store
 default-alerts --all --use-llm  # live ChatOpenAI refinement (needs OPENAI_API_KEY)
 default-alerts --store store_25 --submit  # build alert-creation requests (DRY RUN, nothing sent)
 default-alerts --store store_25 --submit --send --approve 0   # create LIVE alerts for approved suggestions
+default-alerts --all --gate days                 # use the original 'distinct days' rule instead
+default-alerts --csv chat.csv [--store-file store.json]   # run on a message,response CSV (frequency gate)
+default-alerts --check-llm      # one tiny call to the configured LLM provider; shows errors instead of falling back
 default-alerts --discover       # find recurring seller needs NO alert kind covers, then decide which can be alerts
 default-alerts --discover --use-llm   # same, with ChatOpenAI making the final decision
 ```
@@ -47,8 +50,12 @@ Python ≥ 3.11. Without `OPENAI_API_KEY` (or with `use_llm=False`) the pipeline
 
 ## Behaviour worth knowing
 
-* **Habit = ≥ 3 distinct calendar days.** Many messages on one day count once. The gate runs
-  on clusters in Stage 2 and again per (kind, entity/status) in Stage 3.
+* **Habit gate** (`habitGate` in `alert_kinds.json`): by default **frequency** - the same need must
+  appear in at least 3 messages, on any days (`minOccurrences`). The alternative is the original
+  **days** rule - at least `minDistinctDays` (3) different calendar days, which ignores same-day
+  repeats. Frequency also works on data without dates. The gate runs on clusters in Stage 2 and
+  again per (kind, entity/status) in Stage 3; each suggestion reports `occurrences` and
+  `distinctDays`. Override from the command line with `--gate days|frequency` and `--min-count N`.
 * **Stage 1** keeps `raw_text` verbatim (used as evidence) and builds `clean_text`: lowercase,
   emoji/punctuation stripped, Devanagari → Roman (known words, then transliteration),
   Hinglish variants unified (`udhar→udhaar`, `khtm/stock out→khatam`, `baki→pending`,
@@ -84,6 +91,44 @@ Python ≥ 3.11. Without `OPENAI_API_KEY` (or with `use_llm=False`) the pipeline
   "channel": "IN_APP", "needsPick": false, "pickOptions": {}, "score": 0.81,
   "reason": "...", "evidence": ["Kapil steels ka 30 din se pending hai"], "distinctDays": 4 }
 ```
+
+## Web app: upload a CSV, get triggers (`web.py`)
+
+```bash
+default-alerts-web                  # then open http://127.0.0.1:8000
+default-alerts-web --port 9000      # another port
+default-alerts-web --host 0.0.0.0   # reachable by others on your network (NO authentication!)
+```
+
+Upload a chat CSV (or click "Try sample chat") and the page lists the alert triggers found, each with
+its settings, confidence, reason and the seller's own words as evidence, plus the dry-run backend
+request. Nothing is created or sent anywhere. Pages and API are served by the Python standard
+library, with no extra dependencies.
+
+**CSV format** (header names are case-insensitive, `;` and tab delimiters work, Excel files too):
+
+| Layout | Columns |
+|---|---|
+| Seller message + reply | `message`, optional `response`, optional `timestamp` |
+| One row per message | `from` (`seller` or `mea`), `text`, optional `timestamp` |
+
+Without a timestamp column the dates are synthetic, so only the frequency gate is meaningful.
+Optional **store details** JSON (same shape as `data/stores/store_01.json`) lets names in the chat be
+matched and existing alerts be skipped. Limits: 5 MB and 1000 rows per upload.
+
+**API** (for integration; CORS is open):
+
+```bash
+curl -X POST --data-binary @chat.csv -H "Content-Type: text/csv" \
+     "http://127.0.0.1:8000/api/analyze?gate=frequency&minCount=3"
+# or JSON: {"csv": "...", "store": {...}, "gate": "frequency", "minCount": 3, "useLlm": false}
+```
+
+The response has `summary`, `gate`, `triggers` (the same objects as `suggestions` in the CLI output),
+`unresolvedRequests`, `tokenUsage`, `backendPreview` (dry-run alert-creation requests) and
+`warnings`. Errors return `{"error": "..."}` with status 400 (bad file/options), 413 (too large) or 500.
+`GET /api/health` reports the default gate and whether the server has an LLM key. Inside another
+Python service call `default_alerts.web.analyze_csv(text, store=None, gate=None, min_count=None)`.
 
 
 ## Limitations

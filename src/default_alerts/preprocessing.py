@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import re
@@ -181,7 +180,10 @@ def _fix_token(token: str) -> str:
     if len(token) < 6 or token in _TYPO_VOCAB_SET or not token.isascii() or not token.isalpha():
         return token
     hit = process.extractOne(token, _TYPO_VOCAB, scorer=fuzz.ratio, score_cutoff=82)
-    return hit[0] if hit else token
+    # typos rarely change the first letter or the length by much ("standing" is not "outstanding")
+    if hit and hit[0][0] == token[0] and abs(len(hit[0]) - len(token)) <= 2:
+        return hit[0]
+    return token
 
 
 def _thousands(match: re.Match[str]) -> str:
